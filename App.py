@@ -23,7 +23,7 @@ def Pokedex():
     return render_template("Pokedex.html", POKEDEX=shown)
 
 
-@app.route("/Pokedex/<int:project_id>")
+@app.route("/Pokedex/<mon>")
 def Pokemon(mon):
     mon = next((p for p in POKEDEX if p["name"] == mon), None)
     if not mon:
