@@ -38,6 +38,14 @@ body {
 	gap: 10px;
 }
 
+/*logo*/
+.logo {
+	background-image: url(./Images/Dusk_Ball.webp);
+	min-width: 100px;
+	min-height: 100px;
+	z-index: 2;
+}
+
 /*navbox*/
 .navbox {
  	position: fixed;
