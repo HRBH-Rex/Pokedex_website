@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Pokedex{% endblock %}
+
+{% block content %}
+  <h1>Pokedex</h1>
+  <h1>Pokemon: {{ POKEDEX | length }}</h1>
+
+  <navbox>
+    <ul>
+			<a href="{{url_for('Pokedex', type='Fire')}}">FIRE</a>
+			<a href="{{url_for('Pokedex', type='Water')}}">WATER</a>
+			<a href="{{url_for('Pokedex', type='Grass')}}">GRASS</a>
+			<a href="{{url_for('Pokedex', type='GRound')}}">GROUND</a>
+			<a href="{{url_for('Pokedex', type='Flying')}}">FLYING</a>
+			<a href="{{url_for('Pokedex', type='Electric')}}">ELECTRIC</a>
+			<a href="{{url_for('Pokedex', type='Fighting')}}">FIGHTING</a>
+			<a href="{{url_for('Pokedex', type='Ghost')}}">GHOST</a>
+			<a href="{{url_for('Pokedex', type='Normal')}}">NORMAL</a>
+			<a href="{{url_for('Pokedex', type='Bug')}}">BUG</a>
+			<a href="{{url_for('Pokedex', type='Psychic')}}">PSYCHIC</a>
+			<a href="{{url_for('Pokedex', type='Dark')}}">DARK</a>
+			<a href="{{url_for('Pokedex', type='Ice')}}">ICE</a>
+			<a href="{{url_for('Pokedex', type='Dragon')}}">DRAGON</a>
+			<a href="{{url_for('Pokedex', type='Fairy')}}">FAIRY</a>
+			<a href="{{url_for('Pokedex', type='Steel')}}">STEEL</a>
+    </ul>
+  </navbox>
+
+  {% if POKEDEX %}
+    {% for Pokemon in POKEDEX %}
+      <div class="data_box">
+
+          <h2>{{ Pokemon["name"] }}</h2>
+
+          <p>Types: {{ GetPokeTyping(Pokemon) }}</p>
+
+          <a href="{{ Pokemon.url }}">View Details</a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <h2>No pokemon found for this dex.</h2>
+  {% endif %}
+{% endblock %}
