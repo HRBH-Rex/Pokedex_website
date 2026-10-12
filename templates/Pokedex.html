@@ -33,9 +33,7 @@
 
           <h2>{{ Pokemon["name"] }}</h2>
 
-          <p>Types: {{ GetPokeTyping(Pokemon) }}</p>
-
-          <a href="{{ Pokemon.url }}">View Details</a>
+          <a href="{{ url_for('Pokemon', mon=Pokemon['name']) }}">View Details</a>
       </div>
     {% endfor %}
   {% else %}

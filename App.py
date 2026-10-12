@@ -9,8 +9,7 @@ app = Flask(__name__)
 @app.context_processor
 def utility_processor():
     return dict(
-        GetPokeData=Utils.GetPokeData,
-        GetPokeTyping=Utils.GetPokeTyping
+        GetPokeData=Utils.GetPokeData
     )
 
 @app.route('/')
@@ -20,20 +19,16 @@ def Home_page():
 
 @app.route("/Pokedex")
 def Pokedex():
-    types = request.args.get("type")
-    if types:
-        shown = [typ["type"]["name"] for typ in POKEDEX["types"] == type]
-    else:
-        shown = POKEDEX
-    return render_template("Pokedex.html", POKEDEX=shown, type=type)
+    shown = POKEDEX
+    return render_template("Pokedex.html", POKEDEX=shown)
 
 
 @app.route("/Pokedex/<int:project_id>")
-def Pokemon(Species):
-    mon = next((typ["type"]["name"] for typ in POKEDEX["types"] == Species), None)
+def Pokemon(mon):
+    mon = next((p for p in POKEDEX if p["name"] == mon), None)
     if not mon:
         abort(404)
-    return render_template("pokemon.html", pokemon=mon)
+    return render_template("Pokemon.html", pokemon=mon)
 
 
 @app.route("/Movedex")
