@@ -29,7 +29,7 @@ def Pokemon(mon):
     if not mon:
         abort(404)
     return render_template("Pokemon.html", pokemon=mon)
-
+#haha
 
 @app.route("/Movedex")
 def Movedex():
