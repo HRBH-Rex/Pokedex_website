@@ -8,14 +8,16 @@
 </head>
 <body>
   <header>
-    <navbox>
-      <div class="logo">
-        <a href="{{url_for('Home_page')}}"></a>
-      </div>
-      <a href="{{url_for('Home_page')}}">Home</a>
-      <a href="{{url_for('Pokedex')}}">Pokedex</a>
-      <a href="{{url_for('Movedex')}}">Movedex</a>
-    </navbox>
+    <div class="navbox">
+      <ul>
+        <a style="height:100px" href="{{url_for('Home_page')}}">
+          <img class="logo" src="../static/Images/Dusk_Ball.webp" alt="Image cannot be displayed"></img>
+        </a>
+        <a href="{{url_for('Home_page')}}">Home</a>
+        <a href="{{url_for('Pokedex')}}">Pokedex</a>
+        <a href="{{url_for('Movedex')}}">Movedex</a>
+      </ul>
+    </div>
   </header>
 
   <main>

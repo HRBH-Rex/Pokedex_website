@@ -12,7 +12,7 @@
 	--data_box_background: #ffffff;
 	/*sign up page colors*/
 	--textbox_background: #ffffff;
-	--textbox_text: #000000;
+	--textbox_text: #ffffff;
 	--details_button: #007700;
 	--details_button_hover: #005500;
 	--details_button_active:#188f18;
@@ -40,34 +40,34 @@ body {
 
 /*logo*/
 .logo {
-	background-image: url(./Images/Dusk_Ball.webp);
-	min-width: 100px;
+	max-width: 100px;
 	min-height: 100px;
-	z-index: 2;
+	background-repeat: no-repeat;
+	justify-content: center;
 }
 
 /*navbox*/
 .navbox {
- 	position: fixed;
- 	display: block;
  	width: 100%;
- 	height: 95px;
+ 	height: 150px;
+	z-index: 0;
+	display: block;
  	overflow: hidden;
 	background-color: var(--navbox_background);
 }
 .navbox ul {
-	z-index: 1;
- 	position: fixed;
- 	float: left;
 	width: 40%;
+	max-height: 100px;
+ 	float: left;
  	display: flex;
  	flex-direction: row;
  	align-items: flex-start;
  	gap:10px;
+
  	list-style-type: none;
  	overflow: hidden;
 }
-.navbox li a {
+.navbox ul a {
  	height: auto;
  	width: auto;
 	padding: 20px 30px;
@@ -76,10 +76,10 @@ body {
 	text-decoration: none;
  	color: var(--button_text);
 }
-.navbox li a:hover {
+.navbox ul a:hover {
  	background-color: var(--navbox_button_hover);
 }
-.navbox li a:active {
+.navbox ul a:active {
  	background-color: var(--navbox_button_click);
 }
 .navbox .login_status {
