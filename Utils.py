@@ -10,7 +10,7 @@ def GetPokedexJson():
 
 
 def GetPokeData(POKEDEX, name):
-    pokemon = next((item for item in POKEDEX if item.get("name") == name), None)
+    pokemon = next((p for p in POKEDEX if p["name"] == name), None)
     url = pokemon["url"]
     data = requests.get(url)
     PokeData = data.json()
@@ -27,5 +27,21 @@ def GetPokeTyping(pokemon):
         return type1, type2
 
 
+def GetPokeSprite(style):
+    if style == "default":
+        url = "pokemon.sprites.other['official-artwork'].front_default"
+        return url
+    elif style == "shiny":
+        url = "pokemon.sprites.other['official-artwork].front_shiny"
+        return url
+    elif style == "pixel":
+        url = "pokemon.sprites.versions.front_default"
+        return url
+    elif style == "gif":
+        url = "pokemon.sprites.versions.generation-vii.lets-go-pikachu-lets-go-eevee.front_default"
+        return url
+    else:
+        return
+    
 def GetPokeMoves(PokeData):
     str

@@ -16,7 +16,11 @@
 	--details_button: #007700;
 	--details_button_hover: #005500;
 	--details_button_active:#188f18;
-	/*weather hub colors*/
+
+	/*pokemon page colors*/
+	--type_box_background:#be0f0f;
+	
+
 
 }
 -->
@@ -105,6 +109,38 @@ body {
 	border-radius: 25px;
 	border-color: var(--div_border);
 }
+
+
+/*pokemon page*/
+.type_box {
+	min-width: 100px;
+	max-width: 100px;
+	max-height: 30px;
+	display:flex;
+	border-style: solid;
+	border-radius: 25px;
+	border-color: var(--div_border);
+	background-color: var(--type_box_background);
+	padding: 10px;
+	justify-content: center;
+	align-items: center;
+}
+.type_box h1 {
+	color: var(--type_box_text);
+	background-color: var(--type_box_background);
+	font-size: medium;
+}
+
+.poke_sprite {
+	width: 300px;
+	height: 250px;
+	display: flex;
+	background-color: #000000;
+	border-style: solid;
+	border-radius: 25px;
+	border-color: var(--div_border);
+}
+
 
 
 /*forms*/
