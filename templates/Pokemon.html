@@ -35,10 +35,46 @@
 		</div>
   {% endif %}
 
+	{#
+	<div class="evo_line">
+		<h2>Evolutionary line</h2>
+		{% set basic = GetPokeEvoLine(POKEDEX, pokemon) %}
+		<div class="horizontal_spread">
+
+			<div class="vertical_spread">
+				<div class="poke_sprite">
+					<h4>{{ basic["name"] }}</h4>
+					<img src="">
+				</div>
+			</div>
+					
+			{% if basic["evolves_to"] %}
+				<div class="vertical_spread">
+					{% for stage_1 in basic["evolves_to"] %}
+						<div class="horizontal_spread">
+							<div class="poke_sprite">
+								<h4>{{ stage_1["name"] }}</h4>
+								<img src="">
+							</div>
+							{% if stage_1["evolves_to"] %}
+								<div class="vertical_spread">
+									{% for stage2 in stage_1["evolves_to"] %}
+										<div class="poke_sprite">
+											<h4>{{ stage2["name"] }}</h4>
+											<img src="">
+										</div>
+									{% endfor %}
+								</div>
+							{% endif %}
+						</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+		</div>
+	</div>
+	#}
 
 	<a href="{{ url_for('Pokedex') }}">Back to Pokemon List</a>
-
-
 
 {% endblock %}
 
