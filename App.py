@@ -2,18 +2,20 @@ from flask import Flask, render_template, request, abort
 import requests
 import Utils
 
-POKEDEX = Utils.GetPokedexJson()
-
 app = Flask(__name__)
+
 
 @app.context_processor
 def utility_processor():
     return dict(
+        GetPokedexJson = Utils.GetPokedexJson,
         GetPokeData=Utils.GetPokeData,
         GetPokeTyping=Utils.GetPokeTyping,
         GetPokeSprite=Utils.GetPokeSprite,
-        GetPokeEvoLine=Utils.GetPokeEvoLine,
+        #GetPokeEvoLine=Utils.GetPokeEvoLine,
     )
+
+POKEDEX = Utils.GetPokedexJson()
 
 @app.route('/')
 def Home_page():

@@ -1,7 +1,6 @@
 import requests
 from flask import abort
 
-
 def GetPokedexJson():
     url = "https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0"
     data = requests.get(url)
@@ -11,13 +10,21 @@ def GetPokedexJson():
 
 
 def GetPokeData(POKEDEX, name):
-    pokemon = next((p for p in POKEDEX if p["name"].lower() == name.lower()), None)
-    if not pokemon:
-        abort(404)
+    pokemon = next((item for item in POKEDEX if item.get("name").lower() == name.lower().strip()), None)
     url = pokemon["url"]
     data = requests.get(url)
     PokeData = data.json()
     return PokeData
+
+
+def GetPokeTyping(pokemon):
+    if len(pokemon["types"]) == 1:
+        type1 = pokemon["types"][0]["type"]["name"]
+        return type1, None
+    else:
+        type1 = pokemon["types"][0]["type"]["name"]
+        type2 = pokemon["types"][1]["type"]["name"]
+        return type1, type2
 
 
 def GetPokeSprite(pokemon, style):
@@ -40,18 +47,7 @@ def GetPokeSprite(pokemon, style):
     else:
         return
 
-
-def GetPokeTyping(pokemon):
-    if len(pokemon["types"]) == 1:
-        type1 = pokemon["types"][0]["type"]["name"]
-        return [type1]
-    else:
-        type1 = pokemon["types"][0]["type"]["name"]
-        type2 = pokemon["types"][1]["type"]["name"]
-        return [type1, type2]
-
-
-
+'''
 def GetPokeEvoLine(POKEDEX, pokemon):
     basic = {"name":"", "sprite":"", "evolves_to":[]}
 
@@ -92,32 +88,4 @@ def GetPokeEvoLine(POKEDEX, pokemon):
                     basic["evolves_to"][i]["evolves_to"][j]["sprite"] = stage2Sprite
 
     return [basic]
-
-'''     
-horizontal
-
-    vertical
-        div mon
-            h3 mon["name"]
-            img
-
-
-
-    vertical
-        for stage1 in basic["evolves_into"]:
-            horizontal
-                div mon
-                    h3 stage1["name"]
-                    img
-
-                vertical
-                    for each stage2 in stage1["evolves_into"]
-                        h3 stage1["name"]
-                        img
-                
 '''
-
-
-def GetPokeMoves(PokeData):
-    str
-

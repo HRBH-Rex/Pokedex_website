@@ -1,0 +1,46 @@
+
+
+
+
+	
+	<div class="evo_line">
+		<h2>Evolutionary line</h2>
+		{% set basic = GetPokeEvoLine(POKEDEX, pokemon)%}
+
+		<div class="horizontal_spread">
+
+			<div class="vertical_spread">
+				<div class="poke_sprite">
+					<h4>{{ basic["name"] }}</h4>
+					<img src="">
+				</div>
+			</div>
+
+			{% if basic["evolves_to"] %}
+				<div class="vertical_spread">
+					{% for mon in basic["evolves_to"] %}
+						<div class="horizontal_spread">
+
+							<div class="poke_sprite">
+								<h4>{{ mon["name"] }}</h4>
+								<img src="">
+							</div>
+
+							{% if mon["evolves_to"] %}
+								<div class="vertical_spread">
+									{% for mon in mon["evolves_to"] %}
+										<div class="poke_sprite">
+											<h4>{{ mon["name"] }}</h4>
+											<img src="">
+										</div>
+									{% endfor %}
+								</div>
+							{% endif %}
+						
+						</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+		</div>
+	</div>
+
