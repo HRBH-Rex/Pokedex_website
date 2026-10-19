@@ -47,7 +47,7 @@ def GetPokeSprite(pokemon, style):
     else:
         return
 
-'''
+
 def GetPokeEvoLine(POKEDEX, pokemon):
     basic = {"name":"", "sprite":"", "evolves_to":[]}
 
@@ -88,4 +88,3 @@ def GetPokeEvoLine(POKEDEX, pokemon):
                     basic["evolves_to"][i]["evolves_to"][j]["sprite"] = stage2Sprite
 
     return [basic]
-'''

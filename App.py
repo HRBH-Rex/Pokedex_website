@@ -12,7 +12,7 @@ def utility_processor():
         GetPokeData=Utils.GetPokeData,
         GetPokeTyping=Utils.GetPokeTyping,
         GetPokeSprite=Utils.GetPokeSprite,
-        #GetPokeEvoLine=Utils.GetPokeEvoLine,
+        GetPokeEvoLine=Utils.GetPokeEvoLine,
     )
 
 POKEDEX = Utils.GetPokedexJson()
