@@ -2,7 +2,7 @@
 	/*global colors*/
 	--page_background: #177714;
 	--button_text: #ffffff;
-	--div_border: #7f7f7f;
+	--div_border: #F96626;
 
 	/*navbox colors*/
 	--navbox_background: #222222;
@@ -57,7 +57,7 @@ body {
     padding: 10px 20px;
     box-sizing: border-box;
     background-color: var(--navbox_background);
-    border-bottom: 3px solid #F96626; 
+    border-bottom: 3px solid ; 
 }
 .navbox ul {
     display: flex;
@@ -78,7 +78,7 @@ body {
     background-color: var(--navbox_button);
     color: var(--button_text);
     text-decoration: none;
-    border: 2px solid #F96626;
+    border: 2px solid var(--div_border);
     border-radius: 4px;
 }
 .navbox a img {
@@ -91,7 +91,7 @@ body {
 .navbox a:active { background-color: var(--navbox_button_click); }
 
 .navbox h1 {
-	color:#F96626;
+	color:var(--div_border);
 	font-size: 50px;
 	font-weight: 100;
 	align-self: center;
@@ -105,7 +105,7 @@ body {
     height: 90px;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid #F96626;
+    border: 2px solid var(--div_border);
 }
 
 .navbox .login_status img {
