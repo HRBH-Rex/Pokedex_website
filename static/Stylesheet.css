@@ -15,7 +15,7 @@
 
 	/*sign up page colors*/
 	--textbox_background: #ffffff;
-	--textbox_text: #000000;
+	--textbox_text: #ffffff;
 	--details_button: #007700;
 	--details_button_hover: #005500;
 	--details_button_click:#188f18;
@@ -45,52 +45,73 @@ body {
 	gap: 10px;
 }
 
-/*navbox*/
+/*navbbox*/
+/*navbar*/
 .navbox {
- 	position: fixed;
- 	display: block;
- 	width: 100%;
- 	height: 95px;
- 	overflow: hidden;
-	background-color: var(--navbox_background);
+    width: 100%;
+    min-height: 150px;
+    z-index: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    background-color: var(--navbox_background);
+    border-bottom: 3px solid #F96626; 
 }
 .navbox ul {
-	z-index: 1;
- 	position: fixed;
- 	float: left;
-	width: 40%;
- 	display: flex;
- 	flex-direction: row;
- 	align-items: flex-start;
- 	gap:10px;
- 	list-style-type: none;
- 	overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
 }
-.navbox li a {
- 	height: auto;
- 	width: auto;
-	padding: 20px 30px;
- 	display: inline-block;
- 	background-color: var(--navbox_button);
-	text-decoration: none;
- 	color: var(--button_text);
+.navbox ul li {
+    display: flex;
 }
-.navbox li a:hover {
- 	background-color: var(--navbox_button_hover);
+.navbox a {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: var(--navbox_button);
+    color: var(--button_text);
+    text-decoration: none;
+    border: 2px solid #F96626;
+    border-radius: 4px;
 }
-.navbox li a:active {
- 	background-color: var(--navbox_button_click);
+.navbox a img {
+    max-width: 75px;
+    height: auto;
+    display: block;
 }
+.navbox ul a.logo_link {padding: 10px;}
+.navbox a:hover { background-color: var(--navbox_button_hover); }
+.navbox a:active { background-color: var(--navbox_button_click); }
+
+.navbox h1 {
+	color:#F96626;
+	font-size: 50px;
+	font-weight: 100;
+	align-self: center;
+	margin-right: 200px;
+}
+
+
+/* login bar */
 .navbox .login_status {
-	width: 90px;
-	height: 90px;
-	float: right;
-	border-radius: 65px;
-	overflow: hidden;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #F96626;
 }
+
 .navbox .login_status img {
-	width:90px;
-	height: 90px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 
