@@ -31,19 +31,15 @@ def GetPokeSprite(pokemon, style):
     if style == 'default':
         url = pokemon["sprites"]["other"]["official-artwork"]["front_default"]
         return url
-    
     elif style == 'shiny':
         url = pokemon["sprites"]["other"]["official-artwork"]["front_shiny"]
         return url
-    
     elif style == 'pixel':
         url = pokemon["sprites"]["front_default"]
         return url
-    
     elif style == 'gif':
         url = pokemon["sprites"]["versions"]["generation-vii"]["lets-go-pikachu-lets-go-eevee"]["front_default"]
-        return url
-        
+        return url 
     else:
         return
 
@@ -82,9 +78,12 @@ def GetPokeEvoLine(POKEDEX, pokemon):
                     stage2Name = data2["chain"]["evolves_to"][i]["evolves_to"][j]["species"]["name"]
                     stage2Data = GetPokeData(POKEDEX, stage2Name)
                     stage2Sprite = GetPokeSprite(stage2Data, "default")
-                    print(basic)
                     basic["evolves_to"][i]["evolves_to"].append({})
                     basic["evolves_to"][i]["evolves_to"][j]["name"] = stage2Name
                     basic["evolves_to"][i]["evolves_to"][j]["sprite"] = stage2Sprite
-
     return [basic]
+
+
+POKEDEX = GetPokedexJson()
+pokemon = GetPokeData(POKEDEX, "Charizard")
+print(pokemon)
