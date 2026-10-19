@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Home Page{% endblock %}</title>
-  <link rel="stylesheet" href="static/Stylesheet.css">
+  <link rel="stylesheet" href="../static/Stylesheet.css">
 </head>
 <body>
   <header>
@@ -17,10 +17,11 @@
   </header>
 
   <main>
-    {% block content%} {% endblock %}
+    {% block content %} {% endblock %}
   </main>
 
 
+  {% block script %} {% endblock %}
 
 </body>
 </html>

@@ -2,15 +2,20 @@ from flask import Flask, render_template, request, abort
 import requests
 import Utils
 
-POKEDEX = Utils.GetPokedexJson()
-
 app = Flask(__name__)
+
 
 @app.context_processor
 def utility_processor():
     return dict(
-        GetPokeData=Utils.GetPokeData
+        GetPokedexJson = Utils.GetPokedexJson,
+        GetPokeData=Utils.GetPokeData,
+        GetPokeTyping=Utils.GetPokeTyping,
+        GetPokeSprite=Utils.GetPokeSprite,
+        GetPokeEvoLine=Utils.GetPokeEvoLine,
     )
+
+POKEDEX = Utils.GetPokedexJson()
 
 @app.route('/')
 def Home_page():
@@ -25,10 +30,10 @@ def Pokedex():
 
 @app.route("/Pokedex/<mon>")
 def Pokemon(mon):
-    mon = next((p for p in POKEDEX if p["name"] == mon), None)
+    mon = Utils.GetPokeData(POKEDEX, mon)
     if not mon:
         abort(404)
-    return render_template("Pokemon.html", pokemon=mon)
+    return render_template("pokemon.html", pokemon=mon)
 
 
 @app.route("/Movedex")

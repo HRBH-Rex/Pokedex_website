@@ -3,20 +3,27 @@
 	--page_background: #177714;
 	--button_text: #ffffff;
 	--div_border: #7f7f7f;
+
 	/*navbox colors*/
 	--navbox_background: #222222;
 	--navbox_button: #177714;
 	--navbox_button_hover: #156b12;
 	--navbox_button_click: #1b8518;
+
 	/*dex page colors*/
 	--data_box_background: #ffffff;
+
 	/*sign up page colors*/
 	--textbox_background: #ffffff;
 	--textbox_text: #000000;
 	--details_button: #007700;
 	--details_button_hover: #005500;
-	--details_button_active:#188f18;
-	/*weather hub colors*/
+	--details_button_click:#188f18;
+
+	/*pokemon page colors*/
+	--sprite_button: #7a7a7a;
+	--sprite_button_hover: #6e6e6e;
+	--sprite_button_click: #535353;
 
 }
 -->
@@ -24,14 +31,14 @@ body {
 	background-color: var(--page_background)
 }
 
-.vertical-spread {
+.vertical_spread {
     display: flex;
 	flex-direction: column;
 	justify-content: center;
 	gap: 10px;
 }
 
-.horizontal-spread {
+.horizontal_spread {
     display: flex;
 	flex-direction: row;
 	align-items: flex-start;
@@ -106,6 +113,54 @@ body {
 	border-color: var(--div_border);
 }
 
+
+/*pokemon page*/
+.type_box {
+	min-width: 100px;
+	max-width: 100px;
+	max-height: 30px;
+	display:flex;
+	border-style: solid;
+	border-radius: 25px;
+	border-color: var(--div_border);
+	background-color: #ffffff;
+	padding: 10px;
+	justify-content: center;
+	align-items: center;
+}
+.type_box h1 {
+	color: var(--type_box_text);
+	background-color: var(--type_box_background);
+	font-size: medium;
+}
+
+.poke_sprite {
+	width: 250px;
+	height: 300px;
+	background-color: #ffffff;
+	border-style: solid;
+	border-radius: 25px;
+	border-color: var(--div_border);
+}
+.poke_sprite button {
+	width: 50px;
+	height: 50px;
+	background-color: var(--sprite_button);
+	border-style: solid;
+	border-radius: 5px;
+	border-color: var(--div_border)	
+}
+.poke_sprite button:hover{
+	background-color: var(--sprite_button_hover);
+}
+.poke_sprite button:active{
+	background-color: var(--sprite_button_click);
+}
+
+.poke_sprite img{
+	width: 250px;
+	height: 250px;
+}
 
 /*forms*/
 .details-input {
