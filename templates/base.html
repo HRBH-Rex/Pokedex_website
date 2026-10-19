@@ -7,15 +7,29 @@
   <link rel="stylesheet" href="static/Stylesheet.css">
 </head>
 <body>
+<body>
   <header>
     <div class="navbox">
       <ul>
-        <a style="height:100px" href="{{url_for('Home_page')}}">
-          <img class="logo" src="../static/Images/Dusk_Ball.webp" alt="Image cannot be displayed"></img>
-        </a>
-        <a href="{{url_for('Home_page')}}">Home</a>
-        <a href="{{url_for('Pokedex')}}">Pokedex</a>
-        <a href="{{url_for('Movedex')}}">Movedex</a>
+        <li>
+          <a href="{{url_for('Home_page')}}" class="logo_link">
+            <img class="logo" src="../static/Images/Dusk_Ball.webp" alt="Dusk Ball Logo">
+          </a>
+        </li>
+        <li><a href="{{url_for('Home_page')}}">Home</a></li>
+        <li><a href="{{url_for('Pokedex')}}">Pokedex</a></li>
+        <li><a href="{{url_for('Movedex')}}">Movedex</a></li>
+      </ul>
+      <h1>POKEDUSK</h1>
+      <ul>
+        <li>
+          <a id="log_in/out" href="{{url_for('Home_page')}}">Log in</a>
+        </li>
+        <li>
+          <a>
+            <img class="log_in_status" src="../static/Images/guest-icon.jpg">
+          </a>
+        </li>
       </ul>
     </div>
   </header>
