@@ -82,8 +82,3 @@ def GetPokeEvoLine(POKEDEX, pokemon):
                     basic["evolves_to"][i]["evolves_to"][j]["name"] = stage2Name
                     basic["evolves_to"][i]["evolves_to"][j]["sprite"] = stage2Sprite
     return [basic]
-
-
-POKEDEX = GetPokedexJson()
-pokemon = GetPokeData(POKEDEX, "Charizard")
-print(pokemon)
