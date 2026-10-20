@@ -30,7 +30,7 @@ def Pokedex():
 
 @app.route("/Pokedex/<mon>")
 def Pokemon(mon):
-    mon = Utils.GetPokeData(POKEDEX, mon)
+    mon = Utils.GetPokeData(mon)
     if not mon:
         abort(404)
     return render_template("pokemon.html", pokemon=mon)

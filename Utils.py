@@ -9,13 +9,12 @@ def GetPokedexJson():
     return POKEDEX
 
 
-def GetPokeData(POKEDEX, name):
-    pokemon = next((item for item in POKEDEX if item.get("name").lower() == name.lower().strip()), None)
-    url = pokemon["url"]
+def GetPokeData(name):
+    # Directly query the API using the pokemon's name
+    url = f"https://pokeapi.co/api/v2/pokemon/{name.lower().strip()}"
     data = requests.get(url)
     PokeData = data.json()
     return PokeData
-
 
 def GetPokeTyping(pokemon):
     if len(pokemon["types"]) == 1:
@@ -44,7 +43,7 @@ def GetPokeSprite(pokemon, style):
         return
 
 
-def GetPokeEvoLine(POKEDEX, pokemon):
+def GetPokeEvoLine(pokemon):
     basic = {"name":"", "sprite":"", "evolves_to":[]}
 
     url1 = pokemon["species"]["url"]
@@ -57,7 +56,8 @@ def GetPokeEvoLine(POKEDEX, pokemon):
 
     #gets basic pokemon data
     basic["name"] = data2["chain"]["species"]["name"]
-    basicData = GetPokeData(POKEDEX, basic["name"])
+    print(basic["name"])
+    basicData = GetPokeData(basic["name"])
     basic["sprite"] = GetPokeSprite(basicData, "default")
 
     #gets every stage 1 pokemon data
@@ -65,7 +65,7 @@ def GetPokeEvoLine(POKEDEX, pokemon):
         for i in range(len(data2["chain"]["evolves_to"])):
            
             stage1Name = data2["chain"]["evolves_to"][i]["species"]["name"]
-            stage1Data = GetPokeData(POKEDEX, stage1Name)
+            stage1Data = GetPokeData(stage1Name)
             stage1Sprite = GetPokeSprite(stage1Data, "default")
             basic["evolves_to"].append({})
             basic["evolves_to"][i]["name"] = stage1Name
@@ -76,14 +76,9 @@ def GetPokeEvoLine(POKEDEX, pokemon):
                 for j in range(len(data2["chain"]["evolves_to"][i]["evolves_to"])):
 
                     stage2Name = data2["chain"]["evolves_to"][i]["evolves_to"][j]["species"]["name"]
-                    stage2Data = GetPokeData(POKEDEX, stage2Name)
+                    stage2Data = GetPokeData(stage2Name)
                     stage2Sprite = GetPokeSprite(stage2Data, "default")
                     basic["evolves_to"][i]["evolves_to"].append({})
                     basic["evolves_to"][i]["evolves_to"][j]["name"] = stage2Name
                     basic["evolves_to"][i]["evolves_to"][j]["sprite"] = stage2Sprite
     return [basic]
-
-
-POKEDEX = GetPokedexJson()
-pokemon = GetPokeData(POKEDEX, "Charizard")
-print(pokemon)
