@@ -41,7 +41,6 @@ body {
 .horizontal_spread {
     display: flex;
 	flex-direction: row;
-	align-items: flex-start;
 	gap: 10px;
 }
 
@@ -136,7 +135,6 @@ body {
 
 .poke_sprite {
 	width: 250px;
-	height: 300px;
 	background-color: #ffffff;
 	border-style: solid;
 	border-radius: 25px;
@@ -156,12 +154,26 @@ body {
 .poke_sprite button:active{
 	background-color: var(--sprite_button_click);
 }
-
 .poke_sprite img{
 	width: 250px;
 	height: 250px;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*login/signup page*/
 /*forms*/
 .details-input {
     margin-top: 100px;
