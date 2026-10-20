@@ -130,9 +130,8 @@ body {
 	min-height: 200px;
 	background-color: var(--data_box_background);
 	padding: 10px;
-	border-style: solid;
+	border: 2px solid var(--div_border);
 	border-radius: 25px;
-	border-color: var(--div_border);
 }
 
 
@@ -142,9 +141,8 @@ body {
 	max-width: 100px;
 	max-height: 30px;
 	display:flex;
-	border-style: solid;
+	border:  2px solid var(--div_border);
 	border-radius: 25px;
-	border-color: var(--div_border);
 	background-color: #ffffff;
 	padding: 10px;
 	justify-content: center;
@@ -161,16 +159,15 @@ body {
 	display: flex;
     flex-direction: column;
 	background-color: var(--sprite_background);
-	border: 5px solid var(--div_border);
+	border:  2px solid var(--div_border);
 	border-radius: 25px;
 }
 .poke_sprite button {
 	width: 50px;
 	height: 50px;
 	background-color: var(--sprite_button);
-	border-style: solid;
-	border-radius: 5px;
-	border-color: var(--div_border)	
+	border: 2px solid var(--div_border);
+	border-radius: 10px;
 }
 .poke_sprite button:hover{
 	background-color: var(--sprite_button_hover);
@@ -188,7 +185,7 @@ body {
 .evolution_graph{
 	max-width: 700px;
 	background-color: var(--navbox_background);
-	border: 5px solid var(--div_border);
+	border: 2px solid var(--div_border);
 	border-radius: 25px;
 }
 .evolution_graph .poke_sprite {
