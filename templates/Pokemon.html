@@ -36,25 +36,24 @@
   {% endif %}
 
 	
-	<div class="evo_line">
-		<h2>Evolutionary line</h2>
+	<div class="evolution_graph">
+		<h1>Evolutionary line</h1>
 		{% set basic = GetPokeEvoLine(pokemon) %}
 		{% if basic %}
 			{% set basic = basic[0] %}
-			<div class="horizontal_spread">
+			<div class="horizontal_spread" style="justify-content: center;">
 				<div class="vertical_spread">
 					<div class="poke_sprite">
-						<h4>{{ basic["name"] }}</h4>
+						<a href="{{ url_for('Pokemon', mon=basic['name']) }}"><h4>{{ basic["name"] }}</h4></a>
 						<img src="{{ basic['sprite'] }}" alt="Sprite">
 					</div>
 				</div>
-						
 				{% if basic["evolves_to"] %}
 					<div class="vertical_spread">
 						{% for stage_1 in basic["evolves_to"] %}
 							<div class="horizontal_spread">
 								<div class="poke_sprite">
-									<h4>{{ stage_1["name"] }}</h4>
+									<a href="{{ url_for('Pokemon', mon=stage_1['name']) }}"><h4>{{ stage_1["name"] }}</h4></a>
 									<img src="{{ stage_1['sprite'] }}" alt="Sprite">
 								</div>
 								{% if stage_1["evolves_to"] %}
@@ -62,7 +61,7 @@
 
 										{% for stage_2 in stage_1["evolves_to"] %}
 											<div class="poke_sprite">
-												<h4>{{ stage_2["name"] }}</h4>
+												<a href="{{ url_for('Pokemon', mon=stage_2['name']) }}"><h4>{{ stage_2["name"] }}</h4></a>
 												<img src="{{ stage_2['sprite'] }}" alt="Sprite">
 											</div>
 										{% endfor %}
