@@ -6,27 +6,23 @@
 
 	/*navbox colors*/
 	--navbox_background: #222222;
-	--navbox_button: #177714;
-	--navbox_button_hover: #156b12;
-	--navbox_button_click: #1b8518;
+	--navbox_button: var(--page_background);;
 
 	/*dex page colors*/
-	--data_box_background: #ffffff;
+	--data_box_background: var(--button_text);;
 
 	/*sign up page colors*/
-	--textbox_background: #ffffff;
-	--textbox_text: #ffffff;
-	--details_button: #007700;
-	--details_button_hover: #005500;
-	--details_button_click:#188f18;
+	--textbox_background: var(--button_text);;
+	--textbox_text: var(--button_text);;
+	--details_button: var(--page_background);
+
 
 	/*pokemon page colors*/
-	--sprite_background: #ffffff;
+	--sprite_background: var(--button_text);
 	--sprite_button: #7a7a7a;
-	--sprite_button_hover: #6e6e6e;
-	--sprite_button_click: #535353;
-
-
+	--party_button_add: var(--navbox_background);
+	--party_button_remove: var(--navbox_button);
+	--party_button_border: var(--div_border)
 }
 -->
 body {
@@ -44,6 +40,26 @@ body {
     display: flex;
 	flex-direction: row;
 	gap: 10px;
+}
+
+button {
+	transition: transform .2s;
+}
+button:hover {
+  	transform: scale(1.1);
+}
+button:active {
+  	transform: scale(1.05);
+}
+
+li {
+	transition: transform .2s;
+}
+li:hover {
+  	transform: scale(1.1);
+}
+li:active {
+  	transform: scale(1.05);
 }
 
 /*navbbox*/
@@ -88,7 +104,6 @@ body {
     display: block;
 }
 .navbox ul a.logo_link {padding: 10px;}
-.navbox a:hover { background-color: var(--navbox_button_hover); }
 .navbox a:active { background-color: var(--navbox_button_click); }
 
 .navbox h1 {
@@ -136,6 +151,16 @@ body {
 
 
 /*pokemon page*/
+.party_button {
+	width: 100px;
+	height: 100px;
+	float: right;
+	background-color: var(--party_button_add);
+	border: 2px solid var(--div_border);
+	border-radius: 10px;
+}
+
+
 .type_box {
 	min-width: 100px;
 	max-width: 100px;
@@ -169,12 +194,7 @@ body {
 	border: 2px solid var(--div_border);
 	border-radius: 10px;
 }
-.poke_sprite button:hover{
-	background-color: var(--sprite_button_hover);
-}
-.poke_sprite button:active{
-	background-color: var(--sprite_button_click);
-}
+
 .poke_sprite img{
 	width: 250px;
 	height: 250px;
@@ -217,13 +237,6 @@ body {
 	padding: 14px 20px;
 	color: var(--button_text);
 }
-.details-input button:hover {
-	background-color: var(--details_button_hover);
-}
-.details-input button:active{
-	background-color: var(--details_button_active);
-}
-
 
 
 

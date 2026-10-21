@@ -4,6 +4,7 @@ import Utils
 
 app = Flask(__name__)
 
+team = []
 
 @app.context_processor
 def utility_processor():
@@ -25,25 +26,20 @@ def Home_page():
 @app.route("/Pokedex")
 def Pokedex():
     shown = POKEDEX
-    return render_template("Pokedex.html", POKEDEX=shown)
+    return render_template("Pokedex.html", POKEDEX=shown, team=team)
 
 
-@app.route("/Pokedex/<mon>")
-def Pokemon(mon):
-    mon = Utils.GetPokeData(mon)
-    if not mon:
+@app.route("/Pokedex/<pokemon>")
+def Pokemon(pokemon):
+    pokemon = Utils.GetPokeData(pokemon)
+    if not pokemon:
         abort(404)
-    return render_template("pokemon.html", pokemon=mon)
+    return render_template("pokemon.html", pokemon=pokemon, team=team)
 
 
-@app.route("/Movedex")
-def Movedex():
-    return render_template("Movedex.html")
-
-
-@app.route("/Move")
-def Move():
-    return render_template("Move.html")
+@app.route("/Move_selector")
+def Movedex(pokemon):
+    return render_template("Movedex.html", pokemon=pokemon)
 
 
 if __name__ == '__main__':

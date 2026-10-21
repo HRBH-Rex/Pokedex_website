@@ -56,7 +56,6 @@ def GetPokeEvoLine(pokemon):
 
     #gets basic pokemon data
     basic["name"] = data2["chain"]["species"]["name"]
-    print(basic["name"])
     basicData = GetPokeData(basic["name"])
     basic["sprite"] = GetPokeSprite(basicData, "default")
 

@@ -33,7 +33,7 @@
 
           <h2>{{ Pokemon["name"] }}</h2>
 
-          <a href="{{ url_for('Pokemon', mon=Pokemon['name']) }}">View Details</a>
+          <a href="{{ url_for('Pokemon', pokemon=Pokemon['name']) }}">View Details</a>
       </div>
     {% endfor %}
   {% else %}
