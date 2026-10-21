@@ -40,25 +40,6 @@
 
   {% block script %} {% endblock %}
   <script>
-    
-    //adds/removes a pokemon from the team
-		function toggle_party() {
-      const pokemon = JSON.parse(party_button.dataset.pokemon);
-      console.log(pokemon)
-			if (team.some(member => member["name"] === pokemon["name"])) {
-				const index = team.findIndex(member => member["name"] === pokemon["name"]);
-				team.splice(index, 1);
-			} else{
-				const mon = {"name":pokemon['name'], "typing":[typing[0], typing[1]], "sprite":GetPokeSprite(pokemon, 'default')};
-				team.push(mon);
-			}
-      console.log(team)
-		}
-    const party_button = document.getElementById('party_button')
-    party_button.addEventListener('click', () => {
-      toggle_party(pokemon);
-    });
-
 
     //update the typebox div colors post page load
     function updateDivColor(self) {
@@ -108,6 +89,50 @@
 			});
 		}
 		document.addEventListener('DOMContentLoaded', observeH3Changes);
+
+    let team = "{{ session['team'] | tojson }}";
+
+    //adds/removes a pokemon from the team
+    function toggle_party(party_button) {
+      const pokemon = JSON.parse(party_button.dataset.pokemon);
+      console.log(pokemon);
+      
+      if (team.some(member => member["name"] === pokemon["name"])) {
+        const index = team.findIndex(member => member["name"] === pokemon["name"]);
+        team.splice(index, 1);
+      } else {
+        const mon = {
+          "name": pokemon['name'],
+          "typing": "{{GetPokeTyping(pokemon)}}",
+          "sprite": "{{GetPokeSprite(pokemon, 'default')}}"
+        };
+        team.push(mon);
+      }
+      console.log(team);
+
+      fetch('/update-team', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ team: team })
+      })
+      .then(response => response.json())
+      .then(data => {
+        console.log('Server response:', data.message);
+      })
+      .catch((error) => {
+        console.error('Error syncing team with server:', error);
+      });
+    }
+
+    const party_button = document.getElementById('party_button');
+    if (party_button) {
+      party_button.addEventListener('click', () => {
+        toggle_party(party_button);
+      });
+  }
+
 
   </script>
 </body>

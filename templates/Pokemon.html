@@ -14,7 +14,7 @@
 			</div>
 			<img id="sprite" src="{{ GetPokeSprite(pokemon, 'default') }}" alt="This image cannot be displayed.">
 		</div>
-		<button class="party_button" id="party_button" data-pokemon="{{ pokemon | tojson }}">Add to party</button>
+		<button class="party_button" id="party_button" data-pokemon='{{ pokemon | tojson }}'>Add to party</button>
 	</div>
 
 
@@ -98,9 +98,5 @@
 			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'gif') }}";
 		}
 		
-
-		
-
-
 	</script>
 {% endblock %}
