@@ -3,7 +3,7 @@ import requests
 import Utils
 
 app = Flask(__name__)
-app.secret_key = "secret_key"
+app.secret_key = 'supersecretkey'
 
 @app.context_processor
 def utility_processor():
@@ -50,12 +50,19 @@ def Add_to_team(pokemon):
         session["team"].append(pokemon)
 
 
-@app.route("/Pokedex/<pokemon>")
+@app.route("/Pokedex/<pokemon>", methods=['GET'])
 def Pokemon(pokemon):
     pokemon = Utils.GetPokeData(pokemon)
     if not pokemon:
         abort(404)
     return render_template("pokemon.html", pokemon=pokemon)
+
+@app.route("/update-team", methods=['POST'])
+def update_team():
+    data = request.get_json()
+    updated_team = data.get('team', [])
+    session['team'] = updated_team
+    return jsonify({'message': 'Team updated successfully'})
 
 
 @app.route("/Move_selector")
