@@ -28,18 +28,21 @@ def Pokedex():
     search_query = request.args.get("q", "").strip()
     if search_query:
         shown = [p for p in POKEDEX if search_query.lower() in p["name"].lower()]
-        shown = Utils.GetExpandedPokedex(shown)
+        #shown = Utils.GetExpandedPokedex(shown)
     else:
-        shown = Utils.GetExpandedPokedex(POKEDEX),
+        shown = POKEDEX
+        #shown = Utils.GetExpandedPokedex(POKEDEX),
+    
+    #types = request.args.getlist("type")
+    #if types:
+    #   for pokemon in shown:
+    #        typing = Utils.GetPokeTyping(pokemon)
+    #        for type in types:
+    #           shown = [p for p in shown if type in typing]
+    #   return render_template("Pokedex.html", shown=shown)
+    #else:
+    #   return render_template("Pokedex.html", shown=shown)
 
-    types = request.args.getlist("type")
-    if types:
-        for pokemon in shown:
-            typing = Utils.GetPokeTyping(pokemon)
-            for type in types:
-                shown = [p for p in shown if type in typing]
-        return render_template("Pokedex.html", shown=shown)
-    else:
         return render_template("Pokedex.html", shown=shown)
 
 app.route("toggle_team")
@@ -56,13 +59,6 @@ def Pokemon(pokemon):
     if not pokemon:
         abort(404)
     return render_template("pokemon.html", pokemon=pokemon)
-
-@app.route("/update-team", methods=['POST'])
-def update_team():
-    data = request.get_json()
-    updated_team = data.get('team', [])
-    session['team'] = updated_team
-    return jsonify({'message': 'Team updated successfully'})
 
 
 @app.route("/Move_selector")

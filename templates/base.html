@@ -113,24 +113,6 @@
 
     let team = "{{ session['team'] | tojson }}";
 
-    //adds/removes a pokemon from the team
-    function toggle_party(party_button) {
-      const pokemon = JSON.parse(party_button.dataset.pokemon);
-      console.log(pokemon);
-      
-      if (team.some(member => member["name"] === pokemon["name"])) {
-        const index = team.findIndex(member => member["name"] === pokemon["name"]);
-        team.splice(index, 1);
-      } else {
-        const mon = {
-          "name": pokemon['name'],
-          "typing": "{{GetPokeTyping(pokemon)}}",
-          "sprite": "{{GetPokeSprite(pokemon, 'default')}}"
-        };
-        team.push(mon);
-      }
-      console.log(team);
-		}
   </script>
 </body>
 </html>

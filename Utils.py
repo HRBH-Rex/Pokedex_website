@@ -2,7 +2,7 @@ import requests
 from flask import abort
 
 def GetPokedexJson():
-    url = "https://pokeapi.co/api/v2/pokemon?limit=151&offset=0"
+    url = "https://pokeapi.co/api/v2/pokemon?limit=20&offset=0"
     data = requests.get(url)
     data = data.json()
     POKEDEX = data["results"]
@@ -13,8 +13,8 @@ def GetExpandedPokedex(POKEDEX):
     for i in POKEDEX:
         url = i["url"]
         pokemon = requests.get(url)
-        results.append(pokemon)
         pokemon = pokemon.json()
+        results.append(pokemon)
     return results
 
 
