@@ -28,12 +28,27 @@ def Pokedex():
     return render_template("Pokedex.html", POKEDEX=shown)
 
 
-@app.route("/Pokedex/<mon>")
-def Pokemon(mon):
-    mon = Utils.GetPokeData(mon)
-    if not mon:
-        abort(404)
-    return render_template("pokemon.html", pokemon=mon)
+@app.route("/Pokedex")
+def Pokedex():
+    search_query = request.args.get("q", "").strip()
+    if search_query:
+        shown = [p for p in POKEDEX if search_query.lower() in p["name"].lower()]
+        #shown = Utils.GetExpandedPokedex(shown)
+    else:
+        shown = POKEDEX
+        #shown = Utils.GetExpandedPokedex(POKEDEX),
+    
+    #types = request.args.getlist("type")
+    #if types:
+    #   for pokemon in shown:
+    #        typing = Utils.GetPokeTyping(pokemon)
+    #        for type in types:
+    #           shown = [p for p in shown if type in typing]
+    #   return render_template("Pokedex.html", shown=shown)
+    #else:
+    #   return render_template("Pokedex.html", shown=shown)
+
+        return render_template("Pokedex.html", shown=shown)
 
 
 @app.route("/Movedex")
