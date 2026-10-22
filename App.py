@@ -9,6 +9,7 @@ app.secret_key = "secret_key"
 def utility_processor():
     return dict(
         GetPokedexJson = Utils.GetPokedexJson,
+        GetExpandedPokedex=Utils.GetExpandedPokedex,
         GetPokeData=Utils.GetPokeData,
         GetPokeTyping=Utils.GetPokeTyping,
         GetPokeSprite=Utils.GetPokeSprite,
@@ -22,20 +23,31 @@ def Home_page():
     session["team"] = []
     return render_template("Home_page.html")
 
-
 @app.route("/Pokedex")
 def Pokedex():
-    # Get the search query from the URL (e.g., /Pokedex?q=pikachu)
     search_query = request.args.get("q", "").strip()
-    
     if search_query:
-        # Filter the list of dictionaries where the name matches the query (case-insensitive)
         shown = [p for p in POKEDEX if search_query.lower() in p["name"].lower()]
+        shown = Utils.GetExpandedPokedex(shown)
     else:
-        # If no search query, show everything
-        shown = POKEDEX # Or shown = POKEDEX
-        
-    return render_template("Pokedex.html", shown=shown)
+        shown = Utils.GetExpandedPokedex(POKEDEX),
+
+    types = request.args.getlist("type")
+    if types:
+        for pokemon in shown:
+            typing = Utils.GetPokeTyping(pokemon)
+            for type in types:
+                shown = [p for p in shown if type in typing]
+        return render_template("Pokedex.html", shown=shown)
+    else:
+        return render_template("Pokedex.html", shown=shown)
+
+app.route("toggle_team")
+def Add_to_team(pokemon):
+    if pokemon in session["team"]:
+        session["team"].remove(pokemon)
+    else:
+        session["team"].append(pokemon)
 
 
 @app.route("/Pokedex/<pokemon>")

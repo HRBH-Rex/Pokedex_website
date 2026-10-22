@@ -3,10 +3,10 @@
 {% block title %}Pokedex{% endblock %}
 
 {% block content %}
-  <h1>Pokedex</h1>
-  <h1>Pokemon: {{ POKEDEX | length }}</h1>
+  <h1>Results</h1>
+  <h1>Pokemon identified: {{ shown | length }}</h1>
 
-  <form id="form" role="search" action="/Pokedex" method="GET">
+  <form id="search" action="/Pokedex" method="GET">
     <input type="search" id="query" name="q"
       placeholder="Search Pokemon..."
       aria-label="Search through site content">
@@ -34,8 +34,8 @@
     </ul>
   </navbox>
 
-  {% if POKEDEX %}
-    {% for Pokemon in POKEDEX %}
+  {% if shown %}
+    {% for Pokemon in shown %}
       <div class="data_box">
 
           <h2>{{ Pokemon["name"] }}</h2>
