@@ -41,27 +41,40 @@
   {% block script %} {% endblock %}
   <script>
     
-    //adds/removes a pokemon from the team
 		function toggle_party() {
-      const pokemon = JSON.parse(party_button.dataset.pokemon);
+        const partyButton = document.getElementById('party_button');
+        const pokemon = JSON.parse(partyButton.getAttribute('data-pokemon'));
+        console.log(pokemon);
 
-      console.log(pokemon)
-			if (team.some(member => member["name"] === pokemon["name"])) {
-				const index = team.findIndex(member => member["name"] === pokemon["name"]);
-				team.splice(index, 1);
-			} else{
-				const mon = {"name":pokemon['name'], "typing":[typing[0], typing[1]], "sprite":GetPokeSprite(pokemon, 'default')};
-				team.push(mon);
-			}
-      console.log(team)
-		}
+        // Send a POST request to your specific Pokemon route
+        // Assuming your pokemon dict has a 'name' property. 
+        // If it uses an id, change pokemon.name to pokemon.id (matching your route variable)
+        fetch(`/Pokedex/${pokemon.name}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(pokemon)
+        })
+        .then(response => {
+            // Since your route returns render_template (HTML), 
+            // we can either return JSON from Flask or reload/update the UI.
+            // Let's adjust Flask or handle it gracefully:
+            if (response.ok) {
+                alert('Party updated successfully!');
+                // Optional: location.reload(); to refresh the page state
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
 
-    const party_button = document.getElementById('party_button')
-    party_button.addEventListener('click', () => {
-      toggle_party();
-    });
+    // Attach the event listener to your button
+    document.getElementById('party_button').addEventListener('click', toggle_party);
 
 
+		
     //update the typebox div colors post page load
     function updateDivColor(self) {
 			const parentDiv = self.closest('.type_box');

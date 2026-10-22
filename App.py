@@ -28,21 +28,8 @@ def Pokedex():
     search_query = request.args.get("q", "").strip()
     if search_query:
         shown = [p for p in POKEDEX if search_query.lower() in p["name"].lower()]
-        #shown = Utils.GetExpandedPokedex(shown)
     else:
         shown = POKEDEX
-        #shown = Utils.GetExpandedPokedex(POKEDEX),
-    
-    #types = request.args.getlist("type")
-    #if types:
-    #   for pokemon in shown:
-    #        typing = Utils.GetPokeTyping(pokemon)
-    #        for type in types:
-    #           shown = [p for p in shown if type in typing]
-    #   return render_template("Pokedex.html", shown=shown)
-    #else:
-    #   return render_template("Pokedex.html", shown=shown)
-
         return render_template("Pokedex.html", shown=shown)
 
 app.route("toggle_team")
@@ -53,12 +40,43 @@ def Add_to_team(pokemon):
         session["team"].append(pokemon)
 
 
-@app.route("/Pokedex/<pokemon>", methods=['GET'])
+@app.route("/Pokedex/<pokemon>", methods=["GET", "POST"])
 def Pokemon(pokemon):
-    pokemon = Utils.GetPokeData(pokemon)
-    if not pokemon:
+    # If the URL parameter is a name, GetPokeData fetches the full dictionary
+    poke_data = Utils.GetPokeData(pokemon)
+    if not poke_data:
         abort(404)
-    return render_template("pokemon.html", pokemon=pokemon)
+
+    if request.method == "POST":
+        if 'team' not in session:
+            session['team'] = []
+
+        # Check by a unique identifier (like name or ID) because dictionary objects 
+        # stored in sessions can sometimes be treated as distinct instances.
+        # Assuming poke_data has a 'name' key:
+        found = False
+        for index, item in enumerate(session["team"]):
+            if item.get("name") == poke_data.get("name"):
+                session["team"].pop(index)
+                found = True
+                break
+        
+        if not found:
+            session["team"].append(poke_data)
+
+        # CRITICAL: Tell Flask the session content has mutated
+        session.modified = True
+        print("Current Team:", session["team"])
+
+        # Return JSON since your frontend is using fetch()
+        return jsonify({
+            "success": True, 
+            "team_count": len(session["team"]),
+            "in_team": not found
+        })
+    
+    # Standard GET request just renders the page normally
+    return render_template("pokemon.html", pokemon=poke_data)
 
 
 @app.route("/Move_selector")
@@ -68,3 +86,20 @@ def Movedex(pokemon):
 
 if __name__ == '__main__':
     app.run(port=5000)
+
+
+@app.route('/add_to_team', methods=['POST'])
+def add_to_team():
+    # Get the dictionary sent from JavaScript
+    item = request.get_json()
+    
+    if 'team' not in session:
+        session['team'] = []
+    
+    # Append the dictionary to the session list
+    # Reassigning session['team'] ensures Flask detects the mutable change
+    team = session['team']
+    team.append(item)
+    session['team'] = team 
+    
+    return jsonify({"success": True, "team_count": len(session['team'])})
