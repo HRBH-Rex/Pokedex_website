@@ -14,7 +14,10 @@
 			</div>
 			<img id="sprite" src="{{ GetPokeSprite(pokemon, 'default') }}" alt="This image cannot be displayed.">
 		</div>
-		<button class="party_button" id="party_button" data="{{ pokemon | tojson() }}">Add to party</button>
+
+		<form class="party_button" action="" method="post">
+    		<input type="submit" name="party_button" value="add to party">
+		</form>
 	</div>
 
 
@@ -98,5 +101,27 @@
 			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'gif') }}";
 		}
 		
+//		//uses POST to send
+//		function toggle_party() {
+//			const partyButton = document.getElementById('party_button');
+//			var pokemon = JSON.parse(partyButton.getAttribute('data'));
+//			// Uses POST to send the name of the pokemon into 
+//			fetch(`/Pokedex/${pokemon["name"]}`, {
+//				method: 'POST',
+//				headers: {
+//						'Content-Type': 'application/json',
+//				},
+//				body: JSON.stringify(pokemon)
+//			})
+//    }
+//
+//   // Attach the event listener to your button
+//    document.getElementById('party_button').addEventListener('click', toggle_party);
+
+
+
+
+
+
 	</script>
 {% endblock %}

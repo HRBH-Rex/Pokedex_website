@@ -32,51 +32,56 @@ def Pokedex():
         shown = POKEDEX
         return render_template("Pokedex.html", shown=shown)
 
-app.route("toggle_team")
-def Add_to_team(pokemon):
-    if pokemon in session["team"]:
-        session["team"].remove(pokemon)
-    else:
-        session["team"].append(pokemon)
+
+
+
+
 
 
 @app.route("/Pokedex/<pokemon>", methods=["GET", "POST"])
 def Pokemon(pokemon):
-    # If the URL parameter is a name, GetPokeData fetches the full dictionary
-    poke_data = Utils.GetPokeData(pokemon)
-    if not poke_data:
-        abort(404)
+    #recieves pokemon name as string
+    print("ROUTE RECEIVED POKEMON:", pokemon)
+    #gets pokemon dict using name
+    pokemon = Utils.GetPokeData(pokemon)
 
+    #if method post is used (add to/remove from party function)
     if request.method == "POST":
-        if 'team' not in session:
-            session['team'] = []
+        #creates team membership dict
+        poke_data = {"name": pokemon["name"], "typing":Utils.GetPokeTyping(pokemon), "sprite":Utils.GetPokeSprite(pokemon, "default")}
 
-        # Check by a unique identifier (like name or ID) because dictionary objects 
-        # stored in sessions can sometimes be treated as distinct instances.
-        # Assuming poke_data has a 'name' key:
+        #checks if pokemon is already in team
         found = False
-        for index, item in enumerate(session["team"]):
-            if item.get("name") == poke_data.get("name"):
-                session["team"].pop(index)
+        for index, member in session["team"]:
+            if member["name"] == poke_data["name"]:
+                print(f"removing {poke_data["name"]} from team")
+                session["team"].pop(index)#if so then removes them
                 found = True
                 break
-        
-        if not found:
+        #if not then adds them
+        if found == False:
+            print(f"adding {poke_data["name"]} to team")
             session["team"].append(poke_data)
 
         # CRITICAL: Tell Flask the session content has mutated
         session.modified = True
-        print("Current Team:", session["team"])
+        print("Current Team:")
+        for member in session["team"]:
+            print(member["name"])
 
-        # Return JSON since your frontend is using fetch()
-        return jsonify({
-            "success": True, 
-            "team_count": len(session["team"]),
-            "in_team": not found
-        })
-    
-    # Standard GET request just renders the page normally
-    return render_template("pokemon.html", pokemon=poke_data)
+        return render_template("pokemon.html", pokemon=pokemon)
+    else:
+        return render_template("pokemon.html", pokemon=pokemon)
+
+
+
+
+
+
+
+
+
+
 
 
 @app.route("/Move_selector")
