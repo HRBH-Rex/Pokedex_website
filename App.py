@@ -1,10 +1,9 @@
-from flask import Flask, render_template, request, abort
+from flask import Flask, render_template, request, session, abort
 import requests
 import Utils
 
 app = Flask(__name__)
-
-team = []
+app.secret_key = "secret_key"
 
 @app.context_processor
 def utility_processor():
@@ -20,13 +19,16 @@ POKEDEX = Utils.GetPokedexJson()
 
 @app.route('/')
 def Home_page():
+    session["team"] = []
     return render_template("Home_page.html")
 
 
 @app.route("/Pokedex")
-def Pokedex():
-    shown = POKEDEX
-    return render_template("Pokedex.html", POKEDEX=shown, team=team)
+def Pokedex(search=POKEDEX):
+    if type(search) == str:
+        search = for p in p 
+
+    return render_template("Pokedex.html", shown=search)
 
 
 @app.route("/Pokedex/<pokemon>")
@@ -34,7 +36,7 @@ def Pokemon(pokemon):
     pokemon = Utils.GetPokeData(pokemon)
     if not pokemon:
         abort(404)
-    return render_template("pokemon.html", pokemon=pokemon, team=team)
+    return render_template("pokemon.html", pokemon=pokemon)
 
 
 @app.route("/Move_selector")

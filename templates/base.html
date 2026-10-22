@@ -44,6 +44,7 @@
     //adds/removes a pokemon from the team
 		function toggle_party() {
       const pokemon = JSON.parse(party_button.dataset.pokemon);
+
       console.log(pokemon)
 			if (team.some(member => member["name"] === pokemon["name"])) {
 				const index = team.findIndex(member => member["name"] === pokemon["name"]);
@@ -54,9 +55,10 @@
 			}
       console.log(team)
 		}
+
     const party_button = document.getElementById('party_button')
     party_button.addEventListener('click', () => {
-      toggle_party(pokemon);
+      toggle_party();
     });
 
 

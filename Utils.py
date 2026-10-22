@@ -10,7 +10,6 @@ def GetPokedexJson():
 
 
 def GetPokeData(name):
-    # Directly query the API using the pokemon's name
     url = f"https://pokeapi.co/api/v2/pokemon/{name.lower().strip()}"
     data = requests.get(url)
     PokeData = data.json()
