@@ -24,11 +24,18 @@ def Home_page():
 
 
 @app.route("/Pokedex")
-def Pokedex(search=POKEDEX):
-    if type(search) == str:
-        search = for p in p 
-
-    return render_template("Pokedex.html", shown=search)
+def Pokedex():
+    # Get the search query from the URL (e.g., /Pokedex?q=pikachu)
+    search_query = request.args.get("q", "").strip()
+    
+    if search_query:
+        # Filter the list of dictionaries where the name matches the query (case-insensitive)
+        shown = [p for p in POKEDEX if search_query.lower() in p["name"].lower()]
+    else:
+        # If no search query, show everything
+        shown = POKEDEX # Or shown = POKEDEX
+        
+    return render_template("Pokedex.html", shown=shown)
 
 
 @app.route("/Pokedex/<pokemon>")

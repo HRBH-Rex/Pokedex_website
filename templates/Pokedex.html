@@ -6,9 +6,9 @@
   <h1>Pokedex</h1>
   <h1>Pokemon: {{ POKEDEX | length }}</h1>
 
-  <form id="form" role="search">
+  <form id="form" role="search" action="/Pokedex" method="GET">
     <input type="search" id="query" name="q"
-      placeholder="Search..."
+      placeholder="Search Pokemon..."
       aria-label="Search through site content">
     <button type="submit">Search</button>
   </form>
