@@ -130,31 +130,7 @@
         team.push(mon);
       }
       console.log(team);
-
-      fetch('/update-team', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ team: team })
-      })
-      .then(response => response.json())
-      .then(data => {
-        console.log('Server response:', data.message);
-      })
-      .catch((error) => {
-        console.error('Error syncing team with server:', error);
-      });
-    }
-
-    const party_button = document.getElementById('party_button');
-    if (party_button) {
-      party_button.addEventListener('click', () => {
-        toggle_party(party_button);
-      });
-  }
-
-
+		}
   </script>
 </body>
 </html>
