@@ -21,9 +21,11 @@
 	--details_button_click:#188f18;
 
 	/*pokemon page colors*/
+	--sprite_background: #ffffff;
 	--sprite_button: #7a7a7a;
 	--sprite_button_hover: #6e6e6e;
 	--sprite_button_click: #535353;
+
 
 }
 -->
@@ -42,7 +44,6 @@ body {
 .horizontal_spread {
     display: flex;
 	flex-direction: row;
-	align-items: flex-start;
 	gap: 10px;
 }
 
@@ -130,9 +131,8 @@ body {
 	min-height: 200px;
 	background-color: var(--data_box_background);
 	padding: 10px;
-	border-style: solid;
+	border: 2px solid var(--div_border);
 	border-radius: 25px;
-	border-color: var(--div_border);
 }
 
 
@@ -142,9 +142,8 @@ body {
 	max-width: 100px;
 	max-height: 30px;
 	display:flex;
-	border-style: solid;
+	border:  2px solid var(--div_border);
 	border-radius: 25px;
-	border-color: var(--div_border);
 	background-color: #ffffff;
 	padding: 10px;
 	justify-content: center;
@@ -158,19 +157,18 @@ body {
 
 .poke_sprite {
 	width: 250px;
-	height: 300px;
-	background-color: #ffffff;
-	border-style: solid;
+	display: flex;
+    flex-direction: column;
+	background-color: var(--sprite_background);
+	border:  2px solid var(--div_border);
 	border-radius: 25px;
-	border-color: var(--div_border);
 }
 .poke_sprite button {
 	width: 50px;
 	height: 50px;
 	background-color: var(--sprite_button);
-	border-style: solid;
-	border-radius: 5px;
-	border-color: var(--div_border)	
+	border: 2px solid var(--div_border);
+	border-radius: 10px;
 }
 .poke_sprite button:hover{
 	background-color: var(--sprite_button_hover);
@@ -178,12 +176,34 @@ body {
 .poke_sprite button:active{
 	background-color: var(--sprite_button_click);
 }
-
 .poke_sprite img{
 	width: 250px;
 	height: 250px;
+	align-self: center;
 }
 
+
+.evolution_graph{
+	max-width: 700px;
+	background-color: var(--navbox_background);
+	border: 2px solid var(--div_border);
+	border-radius: 25px;
+}
+.evolution_graph .poke_sprite {
+	width: 200px;
+}
+.evolution_graph h1, .evolution_graph h4, .evolution_graph a{
+	text-align: center;
+	color:var(--div_border)
+}
+.evolution_graph img{
+	width: 100px;
+	height: 100px;
+}
+
+
+
+/*login/signup page*/
 /*forms*/
 .details-input {
     margin-top: 100px;
