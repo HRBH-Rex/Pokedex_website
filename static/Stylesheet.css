@@ -118,7 +118,6 @@ li:active {
 	justify-content: center;
 }
 
-
 /* login bar */
 .navbox .login_status {
     width: 90px;
@@ -132,6 +131,27 @@ li:active {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+
+/*message board*/
+.MessageBoard {
+	max-width: 200px;
+	display: flex;
+	background-color: var(--data_box_background);
+	float: right;
+}
+.MessageBoard.FlashMessage{
+	min-width: 50px;
+	min-height: 20px;
+	display: flex;
+
+}
+.FlashMessage.p {
+	color: var(--textbox_text);
+}
+.FlashMessage.button {
+	color: var(--textbox_text);
 }
 
 

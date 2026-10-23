@@ -34,9 +34,25 @@
     </div>
   </header>
 
+	
+	{% with messages = get_flashed_messages() %}
+		{% if messages %}
+			<div class="MessageBoard" id="msgbrd">
+				{% for message in messages %}
+					<div class="FlashMessage" id="notif">
+						<p>{{message}}</p>
+						<button onclick="ClosePopUp(event)">x</button>
+					</div>
+				{% endfor %}
+			</div>
+		{% endif %}
+	{% endwith %}
+
+
   <main>
     {% block content %} {% endblock %}
   </main>
+
 
   <script>
     //update the typebox div colors post page load
@@ -89,7 +105,18 @@
 		document.addEventListener('DOMContentLoaded', observeH3Changes);
 
 
-
+		function ClosePopUp(event){
+			const button = event.currentTarget;
+			const notif = button.closest('.FlashMessage');
+			const msgbrd = document.getElementById("msgbrd");
+			let totalDivs = msgbrd.querySelectorAll('div').length;
+			if (totalDivs === 1){
+				msgbrd.remove();
+			}
+			else{
+				notif.remove();
+			}
+		}
   </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session, jsonify, abort
+from flask import Flask, render_template, request, session, jsonify, flash, abort
 import requests
 import Utils
 
@@ -50,20 +50,17 @@ def Pokemon(pokemon):
         found = False
         for index, member in enumerate(session["team"]):
             if member["name"] == poke_data["name"]:
-                print(f"removing {poke_data["name"]} from team")
+                flash(f"removed {poke_data["name"]} from team")
                 session["team"].pop(index)#if so then removes them
                 found = True
                 break
         #if not then adds them
         if found == False:
-            print(f"adding {poke_data["name"]} to team")
             session["team"].append(poke_data)
+            flash(f"added {poke_data["name"]} to team")
 
         # CRITICAL: Tell Flask the session content has mutated
         session.modified = True
-        print("Current Team:")
-        for member in session["team"]:
-            print(member["name"])
 
         return render_template("pokemon.html", pokemon=pokemon)
     else:
@@ -84,21 +81,17 @@ def Teams():
             found = False
             for index, member in enumerate(session["team"]):
                 if member["name"] == pokemon:
-                    print(f"removing {pokemon} from team")
+                    flash(f"removed {member["name"]} from team")
                     session["team"].pop(index)#if so then removes them
                     found = True
                     break
             #if not then adds them
             if found == False:
-                print(f"adding {pokemon} to team")
+                flash(f"added {member["name"]} to team")
                 session["team"].append(pokemon)
 
             # CRITICAL: Tell Flask the session content has mutated
             session.modified = True
-            print("Current Team:")
-            for member in session["team"]:
-                print(member["name"])
-
             return render_template("Teams.html", team=session["team"])
     else:
         return render_template("Teams.html", team=session["team"])
