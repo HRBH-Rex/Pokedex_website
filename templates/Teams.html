@@ -30,12 +30,12 @@
                         </div>
                     {% endif%}
                 </div>
-
-                <form class="party_button" action="" method="POST">
-                    <input type="hidden" name="pokemon_name" value="{{ pokemon['name'] }}">
-                    <input type="submit" name="party_button" value="Remove {{ pokemon['name'] }}">
-                </form>
-   
+                {% if "User_id" in session %}
+                    <form class="party_button" action="" method="POST">
+                        <input type="hidden" name="pokemon_name" value="{{ pokemon['name'] }}">
+                        <input type="submit" name="party_button" value="Remove {{ pokemon['name'] }}">
+                    </form>
+                {% endif %}
             </div>
 
         </div>

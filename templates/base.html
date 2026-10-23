@@ -12,18 +12,25 @@
     <div class="navbox">
       <ul>
         <li>
-          <a href="{{url_for('Home_page')}}" class="logo_link">
+          {% if "User_id" in session %}
+            <a href="{{url_for('Teams')}}" class="logo_link">
+          {% else %}
+            <a href="{{url_for('Home_page')}}" class="logo_link">
+          {% endif %}
             <img class="logo" src="../static/Images/Dusk_Ball.webp" alt="Dusk Ball Logo">
           </a>
         </li>
-        <li><a href="{{url_for('Home_page')}}">Home</a></li>
+        {% if "User_id" in session %}
+          <li><a href="{{url_for('Teams')}}">Teams</a></li>
+        {% else %}
+          <li><a href="{{url_for('Home_page')}}">Home_page</a></li>
+        {% endif %}
         <li><a href="{{url_for('Pokedex')}}">Pokedex</a></li>
-        <li><a href="{{url_for('Teams')}}">Teams</a></li>
       </ul>
       <h1>POKEDUSK</h1>
       <ul>
         <li>
-          <a id="log_in/out" href="{{url_for('Home_page')}}">Log in</a>
+          <a id="log_in/out" href="{{url_for('Log_in')}}">Log in</a>
         </li>
         <li>
           <a>

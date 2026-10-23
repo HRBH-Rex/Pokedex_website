@@ -14,10 +14,11 @@
 			</div>
 			<img id="sprite" src="{{ GetPokeSprite(pokemon, 'default') }}" alt="This image cannot be displayed.">
 		</div>
-
-		<form class="party_button" action="" method="POST">
-    		<input type="submit" name="party_button" value="add to party">
-		</form>
+		{% if "User_id" in session %}
+			<form class="party_button" action="" method="POST">
+				<input type="submit" name="party_button" value="add to party">
+			</form>
+		{% endif %}
 	</div>
 
 
