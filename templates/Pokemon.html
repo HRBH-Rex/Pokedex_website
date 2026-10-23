@@ -22,21 +22,20 @@
 	</div>
 
 
-	{% set typing = GetPokeTyping(pokemon) %}
- 	{% if typing | length == 1 %}
-		<div class="horizontal_spread">
-			<div class="type_box">
-				<h3 id="typebox">{{ typing[0] }}</h3>
-			</div>
-		</div>
-
-  {% elif typing | length == 2 %}
+	{% set type1, type2 = GetPokeTyping(pokemon) %}
+ 	{% if type2 %}
 		<div class="horizontal_spread" style="gap:0px">
 			<div class="type_box">
-				<h3 id="typebox">{{ typing[0] }}</h3>
+				<h3 id="typebox">{{ type1 }}</h3>
 			</div>
 			<div class="type_box">
-				<h3 id="typebox">{{ typing[1] }}</h3>
+				<h3 id="typebox">{{ type2 }}</h3>
+			</div>
+		</div>
+  {% else %}
+		<div class="horizontal_spread">
+			<div class="type_box">
+				<h3 id="typebox">{{ type1 }}</h3>
 			</div>
 		</div>
   {% endif %}
