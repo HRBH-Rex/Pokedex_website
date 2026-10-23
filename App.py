@@ -80,7 +80,8 @@ def Pokemon(pokemon):
             print(len(session["team"]))
             return render_template("pokemon.html", pokemon=pokemon)
 
-        elif space:
+        if space:
+            poke_data = {"name": pokemon["name"], "typing":Utils.GetPokeTyping(pokemon), "sprite":Utils.GetPokeSprite(pokemon, "default")}
             session["team"][space] = poke_data
             flash(f"added {poke_data["name"]} to team")
             return render_template("pokemon.html", pokemon=pokemon)
