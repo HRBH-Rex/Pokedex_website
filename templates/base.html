@@ -18,7 +18,7 @@
         </li>
         <li><a href="{{url_for('Home_page')}}">Home</a></li>
         <li><a href="{{url_for('Pokedex')}}">Pokedex</a></li>
-        <li><a href="{{url_for('Movedex')}}">Movedex</a></li>
+        <li><a href="{{url_for('Teams')}}">Teams</a></li>
       </ul>
       <h1>POKEDUSK</h1>
       <ul>
@@ -38,8 +38,58 @@
     {% block content %} {% endblock %}
   </main>
 
+  <script>
+    //update the typebox div colors post page load
+    function updateDivColor(self) {
+			const parentDiv = self.closest('.type_box');
+			if (!parentDiv) return;
+			const text = self.textContent.trim().toLowerCase();
 
-  {% block script %} {% endblock %}
+			if (text === "fire") {
+				parentDiv.style.backgroundColor = "#EE8130";
+			} else if (text === "water") {
+			parentDiv.style.backgroundColor = "#6390F0";
+			} else if (text === 'grass') {
+				parentDiv.style.backgroundColor = "#33962C";
+			} else if (text === "ground") {
+				parentDiv.style.backgroundColor = "#73501F";
+			} else if (text === 'flying') {
+				parentDiv.style.backgroundColor = "#A98FF3";
+			} else if (text === 'electric') {
+				parentDiv.style.backgroundColor = "#F7D02C";
+			} else if (text === 'fighting') {
+				parentDiv.style.backgroundColor = "#C22E2";
+			} else if (text === 'ghost') {
+				parentDiv.style.backgroundColor = "#735797";
+			} else if (text === 'normal') {
+				parentDiv.style.backgroundColor = "#A8A77A";
+			} else if (text === 'bug') {
+				parentDiv.style.backgroundColor = "#A6B91A";
+			} else if (text === 'psychic') {
+				parentDiv.style.backgroundColor = "#F95587";
+			} else if (text === 'dark') {
+				parentDiv.style.backgroundColor = "#705746";
+			} else if (text === 'ice') {
+				parentDiv.style.backgroundColor = "#96D9D6";
+			} else if (text === 'dragon') {
+				parentDiv.style.backgroundColor = "#6F35FC";
+			} else if (text === 'fairy') {
+				parentDiv.style.backgroundColor = "#D685AD";
+			} else if (text === 'steel') {
+				parentDiv.style.backgroundColor = "#B7B7CE";
+			} else {
+				parentDiv.style.backgroundColor = 'transparent';}
+		}
+		function observeH3Changes() {
+			const typeboxes = document.querySelectorAll('.type_box');
+			typeboxes.forEach(typebox => {
+				updateDivColor(typebox);
+			});
+		}
+		document.addEventListener('DOMContentLoaded', observeH3Changes);
 
+
+
+  </script>
 </body>
 </html>

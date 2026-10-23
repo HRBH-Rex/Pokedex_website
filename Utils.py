@@ -2,15 +2,24 @@ import requests
 from flask import abort
 
 def GetPokedexJson():
-    url = "https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0"
+    url = "https://pokeapi.co/api/v2/pokemon?limit=20&offset=0"
     data = requests.get(url)
     data = data.json()
     POKEDEX = data["results"]
     return POKEDEX
 
+def GetExpandedPokedex(POKEDEX):
+    results = []
+    for i in POKEDEX:
+        url = i["url"]
+        pokemon = requests.get(url)
+        pokemon = pokemon.json()
+        results.append(pokemon)
+    return results
+
+
 
 def GetPokeData(name):
-    # Directly query the API using the pokemon's name
     url = f"https://pokeapi.co/api/v2/pokemon/{name.lower().strip()}"
     data = requests.get(url)
     PokeData = data.json()
@@ -56,7 +65,6 @@ def GetPokeEvoLine(pokemon):
 
     #gets basic pokemon data
     basic["name"] = data2["chain"]["species"]["name"]
-    print(basic["name"])
     basicData = GetPokeData(basic["name"])
     basic["sprite"] = GetPokeSprite(basicData, "default")
 

@@ -3,8 +3,15 @@
 {% block title %}Pokedex{% endblock %}
 
 {% block content %}
-  <h1>Pokedex</h1>
-  <h1>Pokemon: {{ POKEDEX | length }}</h1>
+  <h1>Results</h1>
+  <h1>Pokemon identified: {{ shown | length }}</h1>
+
+  <form id="search" action="/Pokedex" method="GET">
+    <input type="search" id="query" name="q"
+      placeholder="Search Pokemon..."
+      aria-label="Search through site content">
+    <button type="submit">Search</button>
+  </form>
 
   <navbox>
     <ul>
@@ -27,18 +34,16 @@
     </ul>
   </navbox>
 
-  {% if POKEDEX %}
-    {% for Pokemon in POKEDEX %}
-      <div class="data_box">
+  {% if shown %}
+    {% for Pokemon in shown %}
+      <div class="poke_card">
 
           <h2>{{ Pokemon["name"] }}</h2>
 
-          <a href="{{ url_for('Pokemon', mon=Pokemon['name']) }}">View Details</a>
+          <a href="{{ url_for('Pokemon', pokemon=Pokemon['name']) }}">View Details</a>
       </div>
     {% endfor %}
   {% else %}
     <h2>No pokemon found for this dex.</h2>
   {% endif %}
 {% endblock %}
-
-{% block script %} {% endblock %}
