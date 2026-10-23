@@ -27,6 +27,8 @@
 	/*teams page colors*/
 	--team_display_background: #1e1592;
 }
+
+
 -->
 body {
 	background-color: var(--page_background);
@@ -134,25 +136,29 @@ li:active {
 }
 
 
-/*message board*/
+/*msgboard*/
 .MessageBoard {
 	max-width: 200px;
-	display: flex;
-	background-color: var(--data_box_background);
 	float: right;
+	display: flex;
+	z-index: 1;
+	background-color: var(--poke_card_background);
+	border: 2px solid var(--div_border);
+
 }
-.MessageBoard.FlashMessage{
+.MessageBoard .FlashMessage{
 	min-width: 50px;
 	min-height: 20px;
 	display: flex;
+	background-color: var(--navbox_background);
+}
+.FlashMessage p {
+	color: var(--textbox_text);
+}
+.FlashMessage button {
+	color: var(--sprite_button);
+}
 
-}
-.FlashMessage.p {
-	color: var(--textbox_text);
-}
-.FlashMessage.button {
-	color: var(--textbox_text);
-}
 
 
 /*Dex page*/
