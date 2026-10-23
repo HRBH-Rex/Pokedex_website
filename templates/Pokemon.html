@@ -15,7 +15,7 @@
 			<img id="sprite" src="{{ GetPokeSprite(pokemon, 'default') }}" alt="This image cannot be displayed.">
 		</div>
 
-		<form class="party_button" action="" method="post">
+		<form class="party_button" action="" method="POST">
     		<input type="submit" name="party_button" value="add to party">
 		</form>
 	</div>
@@ -84,3 +84,18 @@
 	<a href="{{ url_for('Pokedex') }}">Back to Pokemon List</a>
 
 {% endblock %}
+<script>
+	//changing the displayed pokemon sprite
+	function default_sprite(){
+		document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'default') }}";
+	}
+	function shiny_sprite(){
+		document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'shiny') }}";
+	}
+	function pixel_sprite(){
+		document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'pixel') }}";
+	}
+	function gif_sprite(){
+		document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'gif') }}";
+	}
+</script>

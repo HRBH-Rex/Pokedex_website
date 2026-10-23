@@ -3,11 +3,43 @@
 {% block title%}Teams{% endblock %}
 
 {% block content%} 
+<h1>Teams</h1>
+<div class="team_display vertical_spread">
+    {% for pokemon in team %}
+        <div class="poke_card">
+            <h2><a href="{{ url_for('Pokemon', pokemon=pokemon['name']) }}">View Details</a></h2>
 
+            <div class="horizontal_spread">
+                <div class="poke_sprite">
+                    <img id="sprite" src="{{ GetPokeSprite(GetPokeData(pokemon['name']), 'default') }}" alt="This image cannot be displayed.">
+                </div>
 
+                <div class="vertical_spread">
+                    {% set typing = GetPokeTyping(GetPokeData(pokemon['name'])) %}
+ 	                {% if typing | length == 1 %}
+                        <div class="type_box">
+                            <h3 id="typebox">{{ typing[0] }}</h3>
+                        </div>
+                    {% elif typing | length == 2 %}
+                        <div class="type_box">
+                            <h3 id="typebox">{{ typing[0] }}</h3>
+                        </div>
 
-{% endblock %}
+                        <div class="type_box">
+                            <h3 id="typebox">{{ typing[1] }}</h3>
+                        </div>
+                    {% endif%}
+                </div>
 
-{% block script %} 
+                <form class="party_button" action="" method="POST">
+                    <input type="hidden" name="pokemon_name" value="{{ pokemon['name'] }}">
+                    <input type="submit" name="party_button" value="Remove {{ pokemon['name'] }}">
+                </form>
+   
+            </div>
+
+        </div>
+    {% endfor %}
+</div>
 
 {% endblock %}

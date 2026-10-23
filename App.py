@@ -23,6 +23,7 @@ def Home_page():
     session["team"] = []
     return render_template("Home_page.html")
 
+
 @app.route("/Pokedex")
 def Pokedex():
     search_query = request.args.get("q", "").strip()
@@ -31,11 +32,6 @@ def Pokedex():
     else:
         shown = POKEDEX
         return render_template("Pokedex.html", shown=shown)
-
-
-
-
-
 
 
 @app.route("/Pokedex/<pokemon>", methods=["GET", "POST"])
@@ -77,7 +73,35 @@ def Pokemon(pokemon):
 
 
 
+@app.route("/Teams", methods=["GET", "POST"])
+def Teams():
+    pokemon = request.form.get('pokemon_name')
+    
+    if request.method == "POST":
+        #if method post is used (add to/remove from party function)
+        if pokemon:
+            #checks if pokemon is already in team
+            found = False
+            for index, member in enumerate(session["team"]):
+                if member["name"] == pokemon:
+                    print(f"removing {pokemon} from team")
+                    session["team"].pop(index)#if so then removes them
+                    found = True
+                    break
+            #if not then adds them
+            if found == False:
+                print(f"adding {pokemon} to team")
+                session["team"].append(pokemon)
 
+            # CRITICAL: Tell Flask the session content has mutated
+            session.modified = True
+            print("Current Team:")
+            for member in session["team"]:
+                print(member["name"])
+
+            return render_template("Teams.html", team=session["team"])
+    else:
+        return render_template("Teams.html", team=session["team"])
 
 
 

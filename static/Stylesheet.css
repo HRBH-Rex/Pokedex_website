@@ -179,7 +179,7 @@ li:active {
 	gap: 10px;	
 }
 
-.data_box {
+.poke_card {
 	min-width: 500px;
 	min-height: 200px;
 	background-color: var(--data_box_background);

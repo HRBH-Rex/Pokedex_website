@@ -18,7 +18,7 @@
         </li>
         <li><a href="{{url_for('Home_page')}}">Home</a></li>
         <li><a href="{{url_for('Pokedex')}}">Pokedex</a></li>
-        <li><a href="{{url_for('Movedex')}}">Movedex</a></li>
+        <li><a href="{{url_for('Teams')}}">Teams</a></li>
       </ul>
       <h1>POKEDUSK</h1>
       <ul>
@@ -89,19 +89,7 @@
 		document.addEventListener('DOMContentLoaded', observeH3Changes);
 
 
-		//changing the displayed pokemon sprite
-		function default_sprite(){
-			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'default') }}";
-		}
-		function shiny_sprite(){
-			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'shiny') }}";
-		}
-		function pixel_sprite(){
-			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'pixel') }}";
-		}
-		function gif_sprite(){
-			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'gif') }}";
-		}
+
   </script>
 </body>
 </html>
