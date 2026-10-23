@@ -30,7 +30,11 @@
       <h1>POKEDUSK</h1>
       <ul>
         <li>
-          <a id="log_in/out" href="{{url_for('Log_in')}}">Log in</a>
+          {% if "User_id" in session %}
+            <a id="Log_out" href="{{url_for('Log_out')}}">Log out</a>
+          {% else %}
+            <a id="Log_in" href="{{url_for('Log_in')}}">Log in</a>
+          {% endif %}
         </li>
         <li>
           <a>

@@ -20,6 +20,11 @@ CREATE TABLE IF NOT EXISTS Settings (
 CREATE TABLE IF NOT EXISTS Teams (
     id INT AUTO_INCREMENT PRIMARY KEY,
     User_id INT(255),
-    Pokemon JSON,
+    Pokemon_1 JSON,
+    Pokemon_2 JSON,
+    Pokemon_3 JSON,
+    Pokemon_4 JSON,
+    Pokemon_5 JSON,
+    Pokemon_6 JSON,
     Created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

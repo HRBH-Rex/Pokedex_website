@@ -3,42 +3,56 @@
 {% block title%}Teams{% endblock %}
 
 {% block content%} 
-<h1>Teams</h1>
+<div class="horizontal_spread">
+    <h1>Teams</h1>
+    {% if "User_id" in session %}
+        <form class="save_team" action="" method="POST">
+            <button type="submit" name="Save_team_button" value="Save_team">Save Team</button>
+        </form>
+    {% endif %}
+    {% if "User_id" in session %}
+        <form class="load_team" action="" method="GET">
+            <button type="submit" name="Load_team_button" value="Load_team">Load Team</button>
+        </form>
+    {% endif %}
+</div>
 <div class="team_display vertical_spread">
     {% for pokemon in team %}
-        <div class="poke_card">
-            <h2><a href="{{ url_for('Pokemon', pokemon=pokemon['name']) }}">{{ pokemon.name }}</a></h2>
+        {% if pokemon != {"name": "", "typing":[], "sprite":""} %}
+            <div class="poke_card">
+                <h2><a href="{{ url_for('Pokemon', pokemon=pokemon['name']) }}">{{ pokemon.name }}</a></h2>
 
-            <div class="horizontal_spread">
-                <div class="poke_sprite">
-                    <img id="sprite" src="{{ GetPokeSprite(GetPokeData(pokemon['name']), 'default') }}" alt="This image cannot be displayed.">
+                <div class="horizontal_spread">
+                    <div class="poke_sprite">
+                        <img id="sprite" src="{{ GetPokeSprite(GetPokeData(pokemon['name']), 'default') }}" alt="This image cannot be displayed.">
+                    </div>
+
+                    <div class="vertical_spread">
+                        {% set typing = GetPokeTyping(GetPokeData(pokemon['name'])) %}
+                        {% if typing | length == 1 %}
+                            <div class="type_box">
+                                <h3 id="typebox">{{ typing[0] }}</h3>
+                            </div>
+                        {% elif typing | length == 2 %}
+                            <div class="type_box">
+                                <h3 id="typebox">{{ typing[0] }}</h3>
+                            </div>
+
+                            <div class="type_box">
+                                <h3 id="typebox">{{ typing[1] }}</h3>
+                            </div>
+                        {% endif%}
+                    </div>
+                    {% if "User_id" in session %}
+                        <form action="" method="POST">
+                            <input type="hidden" name="pokemon_name" value="{{ pokemon['name'] }}">
+                            <button class="party_button" type="hidden" name="party_button" value="Remove">Remove {{ pokemon['name'] }} from party</button>
+                        </form>
+                    {% endif %}
                 </div>
 
-                <div class="vertical_spread">
-                    {% set typing = GetPokeTyping(GetPokeData(pokemon['name'])) %}
- 	                {% if typing | length == 1 %}
-                        <div class="type_box">
-                            <h3 id="typebox">{{ typing[0] }}</h3>
-                        </div>
-                    {% elif typing | length == 2 %}
-                        <div class="type_box">
-                            <h3 id="typebox">{{ typing[0] }}</h3>
-                        </div>
-
-                        <div class="type_box">
-                            <h3 id="typebox">{{ typing[1] }}</h3>
-                        </div>
-                    {% endif%}
-                </div>
-                {% if "User_id" in session %}
-                    <form class="party_button" action="" method="POST">
-                        <input type="hidden" name="pokemon_name" value="{{ pokemon['name'] }}">
-                        <input type="submit" name="party_button" value="Remove {{ pokemon['name'] }}">
-                    </form>
-                {% endif %}
             </div>
-
-        </div>
+        {% endif %}
     {% endfor %}
 </div>
 
