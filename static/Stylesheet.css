@@ -9,7 +9,7 @@
 	--navbox_button: var(--page_background);;
 
 	/*dex page colors*/
-	--data_box_background: var(--button_text);;
+	--poke_card_background: var(--button_text);;
 
 	/*sign up page colors*/
 	--textbox_background: var(--button_text);;
@@ -22,7 +22,10 @@
 	--sprite_button: #7a7a7a;
 	--party_button_add: var(--navbox_background);
 	--party_button_remove: var(--navbox_button);
-	--party_button_border: var(--div_border)
+	--party_button_border: var(--div_border);
+
+	/*teams page colors*/
+	--team_display_background: #1e1592;
 }
 -->
 body {
@@ -182,7 +185,7 @@ li:active {
 .poke_card {
 	min-width: 500px;
 	min-height: 200px;
-	background-color: var(--data_box_background);
+	background-color: var(--poke_card_background);
 	padding: 10px;
 	border: 2px solid var(--div_border);
 	border-radius: 25px;
@@ -259,7 +262,15 @@ li:active {
 	height: 100px;
 }
 
-
+/*teams page*/
+.team_display {
+	min-width: 520px;
+	min-height: 220px;
+	background-color: var(--team_display_background);
+	padding: 10px;
+	border: 2px solid var(--div_border);
+	border-radius: 25px;
+}
 
 /*login/signup page*/
 /*forms*/

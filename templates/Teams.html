@@ -7,7 +7,7 @@
 <div class="team_display vertical_spread">
     {% for pokemon in team %}
         <div class="poke_card">
-            <h2><a href="{{ url_for('Pokemon', pokemon=pokemon['name']) }}">View Details</a></h2>
+            <h2><a href="{{ url_for('Pokemon', pokemon=pokemon['name']) }}">{{ pokemon.name }}</a></h2>
 
             <div class="horizontal_spread">
                 <div class="poke_sprite">
