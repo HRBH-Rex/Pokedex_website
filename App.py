@@ -52,7 +52,7 @@ def Pokemon(pokemon):
 
         #checks if pokemon is already in team
         found = False
-        for index, member in session["team"]:
+        for index, member in enumerate(session["team"]):
             if member["name"] == poke_data["name"]:
                 print(f"removing {poke_data["name"]} from team")
                 session["team"].pop(index)#if so then removes them

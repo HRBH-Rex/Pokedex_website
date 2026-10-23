@@ -38,13 +38,7 @@
     {% block content %} {% endblock %}
   </main>
 
-  {% block script %} {% endblock %}
   <script>
-    
-
-
-
-		
     //update the typebox div colors post page load
     function updateDivColor(self) {
 			const parentDiv = self.closest('.type_box');
@@ -94,6 +88,20 @@
 		}
 		document.addEventListener('DOMContentLoaded', observeH3Changes);
 
+
+		//changing the displayed pokemon sprite
+		function default_sprite(){
+			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'default') }}";
+		}
+		function shiny_sprite(){
+			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'shiny') }}";
+		}
+		function pixel_sprite(){
+			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'pixel') }}";
+		}
+		function gif_sprite(){
+			document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'gif') }}";
+		}
   </script>
 </body>
 </html>
