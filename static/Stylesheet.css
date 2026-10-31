@@ -69,6 +69,22 @@ li:active {
   	transform: scale(1.05);
 }
 
+.footer {
+	margin-top: 10px;
+	background: var(--navbox_background);
+	min-height: 50px;
+}
+.footer a{
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: var(--navbox_button);
+    color: var(--button_text);
+    text-decoration: none;
+    border: 2px solid var(--div_border);
+    border-radius: 4px;
+}
+
 /*navbbox*/
 /*navbar*/
 .navbox {
@@ -206,8 +222,6 @@ li:active {
 }
 
 
-
-
 /*pokemon page*/
 .party_button {
 	width: 100px;
@@ -216,6 +230,41 @@ li:active {
 	background-color: var(--party_button_add);
 	border: 2px solid var(--div_border);
 	border-radius: 10px;
+}
+
+.poke_sprite {
+	width: 250px;
+	display: flex;
+    flex-direction: column;
+	margin-left: 10px;
+	margin-top: 10px;
+	background-color: var(--navbox_background);
+	border: 2px solid var(--div_border);
+	border-radius: 25px;
+}
+.poke_sprite h1{
+	color: var(--button_text);
+	background-color: var(--div_border);
+	margin-top: 0px;
+	margin-bottom: 1px;
+	padding: 10px;
+	border-radius: 20px;
+}
+
+.poke_sprite button {
+	width: 50px;
+	height: 50px;
+	background-color: var(--sprite_button);
+	border: 2px solid var(--div_border);
+	border-radius: 10px;
+}
+
+.poke_sprite img{
+	width: 250px;
+	height: 250px;
+	align-self: center;
+	background-color: var(--navbox_background);
+	border-radius: 25px;
 }
 
 .type_box {
@@ -237,36 +286,13 @@ li:active {
 	text-decoration: none;
 }
 
-.poke_sprite {
-	width: 250px;
-	display: flex;
-    flex-direction: column;
-	background-color: var(--sprite_background);
-	border:  2px solid var(--div_border);
-	border-radius: 25px;
-}
-.poke_sprite button {
-	width: 50px;
-	height: 50px;
-	background-color: var(--sprite_button);
-	border: 2px solid var(--div_border);
-	border-radius: 10px;
-}
-
-.poke_sprite img{
-	width: 250px;
-	height: 250px;
-	align-self: center;
-	background-color: var(--navbox_background);
-	border-radius: 25px;
-}
-
-
 .evolution_graph{
 	max-width: 700px;
 	background-color: var(--navbox_background);
 	border: 2px solid var(--div_border);
 	border-radius: 25px;
+	margin-top: 10px;
+	margin-left: 10px;
 }
 .evolution_graph .poke_sprite {
 	width: 200px;

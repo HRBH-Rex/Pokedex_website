@@ -3,9 +3,9 @@
 {% block title %}{{ pokemon.name }}{% endblock %}
 
 {% block content %}
-  <h1>{{ pokemon.name }}</h1>
 	<div class="horizontal_spread">
 		<div class="poke_sprite">
+			<h1>{{ pokemon.name }}</h1>
 			<div class="horizontal_spread" style="margin-left: 10px;">
 				<button onclick="default_sprite()">default</button>
 				<button onclick="shiny_sprite()">shiny</button>
@@ -24,16 +24,16 @@
 
 	{% set type1, type2 = GetPokeTyping(pokemon) %}
  	{% if type2 %}
-		<div class="horizontal_spread" style="gap:0px">
-			<div class="type_box">
+		<div class="horizontal_spread" style="margin-left: 10px; gap:0px">
+			<div class="type_box" style="border-top-right-radius: 0px; border-bottom-right-radius: 0px;">
 				<h3 id="typebox">{{ type1 }}</h3>
 			</div>
-			<div class="type_box">
+			<div class="type_box" style="border-top-left-radius: 0px; border-bottom-left-radius: 0px;">
 				<h3 id="typebox">{{ type2 }}</h3>
 			</div>
 		</div>
   {% else %}
-		<div class="horizontal_spread">
+		<div class="horizontal_spread" style="margin-left: 10px;">
 			<div class="type_box">
 				<h3 id="typebox">{{ type1 }}</h3>
 			</div>
@@ -46,7 +46,7 @@
 		{% set basic = GetPokeEvoLine(pokemon) %}
 		{% if basic %}
 			{% set basic = basic[0] %}
-			<div class="horizontal_spread" style="justify-content: center;">
+			<div class="horizontal_spread" style="justify-content: center; margin-bottom: 10px;">
 				<div class="vertical_spread">
 					<div class="poke_sprite">
 						<a href="{{ url_for('Pokemon', pokemon=basic['name']) }}"><h4>{{ basic["name"] }}</h4></a>
@@ -80,9 +80,9 @@
 		{% endif %}
 	</div>
 
-
-	<a href="{{ url_for('Pokedex') }}">Back to Pokemon List</a>
-
+	<div class="footer">
+		<a href="{{ url_for('Pokedex') }}">Back to Pokemon List</a>
+	</div>
 {% endblock %}
 <script>
 	//changing the displayed pokemon sprite
