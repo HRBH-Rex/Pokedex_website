@@ -3,34 +3,39 @@
 {% block title %}Pokedex{% endblock %}
 
 {% block content %}
-  <h1>Results</h1>
-  <h1>Pokemon identified: {{ shown | length }}</h1>
+  <div class="horizontal_spread">
 
-  <form id="search" action="/Pokedex" method="GET">
-    <input type="search" id="query" name="q"
-      placeholder="Search Pokemon..."
-      aria-label="Search through site content">
-    <button type="submit">Search</button>
-  </form>
+    <form class="search_bar" id="search" action="/Pokedex" method="GET">
+      <input type="search" id="query" name="q"
+        placeholder="Search Pokemon..."
+        aria-label="Search through site content">
+      <button type="submit">Search</button>
+    </form>
+
+    <h1>Pokemon identified: {{ shown | length }}</h1>
+  
+  </div>
 
   <navbox>
-    <ul>
-			<a href="{{url_for('Pokedex', type='Fire')}}">FIRE</a>
-			<a href="{{url_for('Pokedex', type='Water')}}">WATER</a>
-			<a href="{{url_for('Pokedex', type='Grass')}}">GRASS</a>
-			<a href="{{url_for('Pokedex', type='Ground')}}">GROUND</a>
-			<a href="{{url_for('Pokedex', type='Flying')}}">FLYING</a>
-			<a href="{{url_for('Pokedex', type='Electric')}}">ELECTRIC</a>
-			<a href="{{url_for('Pokedex', type='Fighting')}}">FIGHTING</a>
-			<a href="{{url_for('Pokedex', type='Ghost')}}">GHOST</a>
-			<a href="{{url_for('Pokedex', type='Normal')}}">NORMAL</a>
-			<a href="{{url_for('Pokedex', type='Bug')}}">BUG</a>
-			<a href="{{url_for('Pokedex', type='Psychic')}}">PSYCHIC</a>
-			<a href="{{url_for('Pokedex', type='Dark')}}">DARK</a>
-			<a href="{{url_for('Pokedex', type='Ice')}}">ICE</a>
-			<a href="{{url_for('Pokedex', type='Dragon')}}">DRAGON</a>
-			<a href="{{url_for('Pokedex', type='Fairy')}}">FAIRY</a>
-			<a href="{{url_for('Pokedex', type='Steel')}}">STEEL</a>
+    <ul class="horizontal_spread">
+			<a class="type_box" href="{{url_for('Pokedex', type='Normal')}}">NORMAL</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Bug')}}">BUG</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Psychic')}}">PSYCHIC</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Dark')}}">DARK</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Ice')}}">ICE</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Dragon')}}">DRAGON</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Fairy')}}">FAIRY</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Steel')}}">STEEL</a>
+    </ul>
+    <ul class="horizontal_spread">
+      <a class="type_box" href="{{url_for('Pokedex', type='Fire')}}">FIRE</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Water')}}">WATER</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Grass')}}">GRASS</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Ground')}}">GROUND</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Flying')}}">FLYING</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Electric')}}">ELECTRIC</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Fighting')}}">FIGHTING</a>
+			<a class="type_box" href="{{url_for('Pokedex', type='Ghost')}}">GHOST</a>
     </ul>
   </navbox>
 
