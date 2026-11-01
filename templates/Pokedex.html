@@ -34,16 +34,50 @@
     </ul>
   </navbox>
 
-  {% if shown %}
-    {% for Pokemon in shown %}
-      <div class="poke_card">
+  <div id="pokelist">
 
-          <h2>{{ Pokemon["name"] }}</h2>
+    <!--placeholder-->
 
-          <a href="{{ url_for('Pokemon', pokemon=Pokemon['name']) }}">View Details</a>
-      </div>
-    {% endfor %}
-  {% else %}
-    <h2>No pokemon found for this dex.</h2>
-  {% endif %}
+  </div>
+
+
+{% endblock %}
+
+
+{% block script %}
+  <script>
+
+    
+    const initial_data = '{{ shown | tojson }}';
+    if(initial_data){
+      const container = document.getElementById('pokelist');
+
+
+      initialData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        // We store the secondary URL inside a data attribute
+        card.dataset.url = item.detailUrl; 
+        
+        card.innerHTML =`
+            <h3>${item["name"]}</h3>
+            <div class="content-area loading-skeleton">Scroll down to load details...</div>
+        `;
+        
+        container.appendChild(card);
+      });
+
+    } else{
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = "<h3> No data available </h3>"
+
+      const container = document.getElementById('pokelist');
+      container.appendChild(card);
+    }
+
+
+  
+
+  </script>
 {% endblock %}

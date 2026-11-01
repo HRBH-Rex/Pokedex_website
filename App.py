@@ -19,6 +19,7 @@ def get_db():
 def utility_processor():
     return dict(
         GetPokedexJson = Utils.GetPokedexJson,
+        GetExpandedPokedex = Utils.GetExpandedPokedex,
         GetPokeData=Utils.GetPokeData,
         GetPokeTyping=Utils.GetPokeTyping,
         GetPokeSprite=Utils.GetPokeSprite,
@@ -26,7 +27,6 @@ def utility_processor():
         CheckGetUserTeam=Utils.CheckGetUserTeam,
     )
 
-POKEDEX = Utils.GetPokedexJson()
 
 @app.route('/')
 def Home_page():
@@ -36,11 +36,12 @@ def Home_page():
 
 @app.route("/Pokedex")
 def Pokedex():
+    pokedex = Utils.GetPokedexJson()
     search_query = request.args.get("q", "").strip()
     if search_query:
-        shown = [p for p in POKEDEX if search_query.lower() in p["name"].lower()]
+        shown = [p for p in pokedex if search_query.lower() in p["name"].lower()]
     else:
-        shown = POKEDEX
+        shown = pokedex
         return render_template("Pokedex.html", shown=shown)
 
 
