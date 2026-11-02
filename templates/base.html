@@ -8,18 +8,22 @@ s<!DOCTYPE html>
 </head>
 <body>
 <body>
+
+
   <header>
     <div class="navbox">
       <ul>
+				<!-- section 1 -->
         <li>
           {% if "User_id" in session %}
             <a href="{{url_for('Teams')}}" class="logo_link">
           {% else %}
             <a href="{{url_for('Home_page')}}" class="logo_link">
           {% endif %}
-            <img class="logo" src="../static/Images/Dusk_Ball.webp" alt="Dusk Ball Logo">
-          </a>
+							<img class="logo" src="../static/Images/Dusk_Ball.webp" alt="Dusk Ball Logo">
+          	</a>
         </li>
+				<!-- section 2 -->
         {% if "User_id" in session %}
           <li><a href="{{url_for('Teams')}}">Teams</a></li>
         {% else %}
@@ -27,21 +31,28 @@ s<!DOCTYPE html>
         {% endif %}
         <li><a href="{{url_for('Pokedex')}}">Pokedex</a></li>
       </ul>
+			<!-- section 3 -->
       <h1>POKEDUSK</h1>
+
       <ul>
         <li>
+					<!-- section 4 -->
           {% if "User_id" in session %}
             <a id="Log_out" href="{{url_for('Log_out')}}">Log out</a>
           {% else %}
             <a id="Log_in" href="{{url_for('Log_in')}}">Log in</a>
           {% endif %}
+
         </li>
         <li>
+					<!-- section 5 -->
           <a>
             <img class="log_in_status" src="../static/Images/guest-icon.jpg">
           </a>
+
         </li>
       </ul>
+
     </div>
   </header>
 
@@ -130,8 +141,6 @@ s<!DOCTYPE html>
 				notif.remove();
 			}
 		}
-
-
 
 
   </script>

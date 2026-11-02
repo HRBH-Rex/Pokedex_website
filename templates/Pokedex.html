@@ -1,18 +1,18 @@
 {% extends "base.html" %}
-
+<!-- section 1 -->
 {% block title %}Pokedex{% endblock %}
 
 {% block content %}
   <h1>Results</h1>
   <h1>Pokemon identified: {{ shown | length }}</h1>
-
+<!-- section 2 -->
   <form id="search" action="/Pokedex" method="GET">
     <input type="search" id="query" name="q"
       placeholder="Search Pokemon..."
       aria-label="Search through site content">
     <button type="submit">Search</button>
   </form>
-
+  <!-- section 3 -->
   <navbox>
     <ul>
 			<a href="{{url_for('Pokedex', type='Fire')}}">FIRE</a>
@@ -34,20 +34,19 @@
     </ul>
   </navbox>
 
+  <!-- section 4 -->
   <div id="pokelist">
 
     <!--placeholder-->
 
   </div>
 
-
 {% endblock %}
 
-
+<!-- section 5 -->
 {% block script %}
   <script>
 
-    
     const initial_data = '{{ shown | tojson }}';
     if(initial_data){
       const container = document.getElementById('pokelist');
