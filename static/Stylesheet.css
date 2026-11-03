@@ -1,19 +1,20 @@
 :root {
 	/*global colors*/
 	--page_background: #177714;
-	--button_text: #ffffff;
+	--light_text: #ffffff;
+	--dark_text: #000000;
 	--div_border: #F96626;
 
 	/*navbox colors*/
 	--navbox_background: #222222;
-	--navbox_button: var(--page_background);;
+	--navbox_button: var(--page_background);
 
 	/*dex page colors*/
-	--poke_card_background: var(--button_text);;
+	--poke_card_background: var(--navbox_background);
 
 	/*sign up page colors*/
-	--textbox_background: var(--button_text);;
-	--textbox_text: var(--button_text);;
+	--textbox_background: var(--button_text);
+	--textbox_text: var(--button_text);
 	--details_button: var(--page_background);
 
 
@@ -66,6 +67,22 @@ li:hover {
 }
 li:active {
   	transform: scale(1.05);
+}
+
+.footer {
+	margin-top: 10px;
+	background: var(--navbox_background);
+	min-height: 50px;
+}
+.footer a{
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: var(--navbox_button);
+    color: var(--button_text);
+    text-decoration: none;
+    border: 2px solid var(--div_border);
+    border-radius: 4px;
 }
 
 /*navbbox*/
@@ -160,62 +177,48 @@ li:active {
 }
 
 
-
 /*Dex page*/
-/* Add a black background color to the top navigation bar */
-.topnav {
-  overflow: hidden;
-  background-color: #e9e9e9;
-}
-
-/* Style the links inside the navigation bar */
-.topnav a {
-  float: left;
-  display: block;
-  color: black;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
-  font-size: 17px;
-}
-
-/* Change the color of links on hover */
-.topnav a:hover {
-  background-color: #ddd;
-  color: black;
-}
-
-/* Style the "active" element to highlight the current page */
-.topnav a.active {
-  background-color: #2196F3;
-  color: white;
-}
-
-/* Style the search box inside the navigation bar */
-.topnav input[type=text] {
-  float: right;
-  padding: 6px;
-  border: none;
-  margin-top: 8px;
-  margin-right: 16px;
-  font-size: 17px;
-}
-
-.wrapper {
-	margin-top: 100px;
-    display: flex;
-	flex-direction: row;
-	align-items: flex-start;
-	gap: 10px;	
-}
-
 .poke_card {
 	min-width: 500px;
+	max-width: 900px;
 	min-height: 200px;
 	background-color: var(--poke_card_background);
 	padding: 10px;
 	border: 2px solid var(--div_border);
 	border-radius: 25px;
+	margin-left: 5vh;
+}
+.poke_card h2{
+	color: var(--button_text);
+	background-color: var(--div_border);
+	margin-top: 0px;
+	padding: 10px;
+	border-radius: 10px;
+}
+.poke_card a{
+	color: var(--button_text);
+	background-color: var(--div_border);
+	padding: 10px;
+	border-radius: 10px;
+}
+
+.search_bar {
+	max-height: fit-content;
+	align-self: center;
+	margin-left: 7vh;
+}
+.search_bar input{
+	width:220px;
+	height:35px;
+	padding:0 18px; 
+	border:none;
+	border-radius:20px;
+	outline:none;
+}
+.search_bar button{
+	height:35px;
+	border:none;
+	border-radius:20px;
 }
 
 
@@ -229,6 +232,40 @@ li:active {
 	border-radius: 10px;
 }
 
+.poke_sprite {
+	width: 250px;
+	display: flex;
+    flex-direction: column;
+	margin-left: 10px;
+	margin-top: 10px;
+	background-color: var(--navbox_background);
+	border: 2px solid var(--div_border);
+	border-radius: 25px;
+}
+.poke_sprite h1{
+	color: var(--button_text);
+	background-color: var(--div_border);
+	margin-top: 0px;
+	margin-bottom: 1px;
+	padding: 10px;
+	border-radius: 20px;
+}
+
+.poke_sprite button {
+	width: 50px;
+	height: 50px;
+	background-color: var(--sprite_button);
+	border: 2px solid var(--div_border);
+	border-radius: 10px;
+}
+
+.poke_sprite img{
+	width: 250px;
+	height: 250px;
+	align-self: center;
+	background-color: var(--navbox_background);
+	border-radius: 25px;
+}
 
 .type_box {
 	min-width: 100px;
@@ -242,40 +279,20 @@ li:active {
 	justify-content: center;
 	align-items: center;
 }
-.type_box h1 {
+.type_box h1,a {
 	color: var(--type_box_text);
 	background-color: var(--type_box_background);
 	font-size: medium;
+	text-decoration: none;
 }
-
-.poke_sprite {
-	width: 250px;
-	display: flex;
-    flex-direction: column;
-	background-color: var(--sprite_background);
-	border:  2px solid var(--div_border);
-	border-radius: 25px;
-}
-.poke_sprite button {
-	width: 50px;
-	height: 50px;
-	background-color: var(--sprite_button);
-	border: 2px solid var(--div_border);
-	border-radius: 10px;
-}
-
-.poke_sprite img{
-	width: 250px;
-	height: 250px;
-	align-self: center;
-}
-
 
 .evolution_graph{
 	max-width: 700px;
 	background-color: var(--navbox_background);
 	border: 2px solid var(--div_border);
 	border-radius: 25px;
+	margin-top: 10px;
+	margin-left: 10px;
 }
 .evolution_graph .poke_sprite {
 	width: 200px;
