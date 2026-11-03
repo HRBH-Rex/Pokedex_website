@@ -41,7 +41,7 @@ def Pokedex():
         shown = [p for p in POKEDEX if search_query.lower() in p["name"].lower()]
     else:
         shown = POKEDEX
-        return render_template("Pokedex.html", shown=shown)
+    return render_template("Pokedex.html", shown=shown)
 
 
 @app.route("/Pokedex/<pokemon>", methods=["GET", "POST"])
