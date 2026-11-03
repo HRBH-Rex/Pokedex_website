@@ -84,6 +84,7 @@
 		<a href="{{ url_for('Pokedex') }}">Back to Pokemon List</a>
 	</div>
 {% endblock %}
+{% block script %}
 <script>
 	//changing the displayed pokemon sprite
 	function default_sprite(){
@@ -99,3 +100,4 @@
 		document.getElementById("sprite").src = "{{ GetPokeSprite(pokemon, 'gif') }}";
 	}
 </script>
+{% endblock %}
