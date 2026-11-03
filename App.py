@@ -56,13 +56,6 @@ def Pokemon(pokemon):
 
         #creates team membership dict
         poke_data = {"name": pokemon["name"], "typing":Utils.GetPokeTyping(pokemon), "sprite":Utils.GetPokeSprite(pokemon, "default")}
-        
-        #checks if theres any placeholders in the team
-        placeholder = False
-        for i in range(len(session["team"])):
-            if session["team"][i] == {"name": "", "typing": [], "sprite": ""}:
-                placeholder = i
-                break
 
         #checks if the pokemon is already in the team
         found = False
@@ -71,27 +64,36 @@ def Pokemon(pokemon):
                 found = True
                 break
 
+        #checks if theres any placeholders in the team
+        placeholder = False
+        for i in range(len(session["team"])):
+            print(session["team"])
+            if session["team"][i]["name"] == "" and session["team"][i]["sprite"] == "" and session["team"][i]["typing"] ==  []:
+                placeholder = i+1
+                print(placeholder)
+                break
+
         #if the pokemon is in the team, removes it
         if found:
             flash(f"removed {poke_data["name"]} from team")
             session["team"].pop(index)#if so then removes them
-            return render_template("pokemon.html", pokemon=pokemon)
         
         #if not, if a placeholder is in the team, replaces it with the pokemon
         elif placeholder:
-            session["team"][placeholder] = poke_data
+            session["team"][placeholder-1] = poke_data
             flash(f"added {poke_data["name"]} to team")
-            return render_template("pokemon.html", pokemon=pokemon)
         
         #if not, if the team is under 6 members, adds the pokemon
-        elif len(session["team"]) >= 5:
+        elif len(session["team"]) <= 5:
             session["team"].append(poke_data)
             flash(f"added {poke_data["name"]} to team")
 
         #otherwise, refuses to add or remove the pokemon
         else:
             flash("your team already has 6 members!")
-            return render_template("pokemon.html", pokemon=pokemon)
+        
+        return render_template("pokemon.html", pokemon=pokemon)
+    
     else:
         return render_template("pokemon.html", pokemon=pokemon)
 
