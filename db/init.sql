@@ -1,4 +1,4 @@
--- Active: 1792752298160@@127.0.0.1@3306@pokedex_prototype
+-- Active: 1793715574740@@127.0.0.1@3306@pokedex_prototype
 CREATE DATABASE IF NOT EXISTS pokedex_prototype;
 USE pokedex_prototype;
 
