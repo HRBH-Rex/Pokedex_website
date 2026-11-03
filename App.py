@@ -26,7 +26,6 @@ def utility_processor():
         CheckGetUserTeam=Utils.CheckGetUserTeam,
     )
 
-POKEDEX = Utils.GetPokedexJson()
 
 @app.route('/')
 def Home_page():
@@ -36,57 +35,60 @@ def Home_page():
 
 @app.route("/Pokedex")
 def Pokedex():
+    pokedex = Utils.GetPokedexJson()
     search_query = request.args.get("q", "").strip()
     if search_query:
-        shown = [p for p in POKEDEX if search_query.lower() in p["name"].lower()]
+        shown = [p for p in pokedex if search_query.lower() in p["name"].lower()]
     else:
-        shown = POKEDEX
+        shown = pokedex
         return render_template("Pokedex.html", shown=shown)
 
 
 @app.route("/Pokedex/<pokemon>", methods=["GET", "POST"])
 def Pokemon(pokemon):
     #recieves pokemon name as string
-    print("ROUTE RECEIVED POKEMON:", pokemon)
+    print("ROUTE RECEIVED FROM POKEMON:", pokemon)
     #gets pokemon dict using name
     pokemon = Utils.GetPokeData(pokemon)
 
     #if method post is used (add to/remove from party function)
     if request.method == "POST":
-        space = False
+
+        #creates team membership dict
+        poke_data = {"name": pokemon["name"], "typing":Utils.GetPokeTyping(pokemon), "sprite":Utils.GetPokeSprite(pokemon, "default")}
+        
+        #checks if theres any placeholders in the team
+        placeholder = False
         for i in range(len(session["team"])):
             if session["team"][i] == {"name": "", "typing": [], "sprite": ""}:
-                space = i
-                print(f"space found at {space} place")
+                placeholder = i
                 break
-        #creates team membership dict
-        if len(session["team"]) <= 5:
-            poke_data = {"name": pokemon["name"], "typing":Utils.GetPokeTyping(pokemon), "sprite":Utils.GetPokeSprite(pokemon, "default")}
 
-            #checks if pokemon is already in team
-            found = False
-            for index, member in enumerate(session["team"]):
-                if member["name"] == poke_data["name"]:
-                    flash(f"removed {poke_data["name"]} from team")
-                    session["team"].pop(index)#if so then removes them
-                    found = True
-                    break
-            #if not then adds them
-            if found == False:
-                session["team"].append(poke_data)
-                flash(f"added {poke_data["name"]} to team")
-            
-            session.modified = True
-            print(len(session["team"]))
+        #checks if the pokemon is already in the team
+        found = False
+        for index, member in enumerate(session["team"]):
+            if member["name"] == poke_data["name"]:
+                found = True
+                break
+
+        #if the pokemon is in the team, removes it
+        if found:
+            flash(f"removed {poke_data["name"]} from team")
+            session["team"].pop(index)#if so then removes them
             return render_template("pokemon.html", pokemon=pokemon)
-
-        if space:
-            poke_data = {"name": pokemon["name"], "typing":Utils.GetPokeTyping(pokemon), "sprite":Utils.GetPokeSprite(pokemon, "default")}
-            session["team"][space] = poke_data
+        
+        #if not, if a placeholder is in the team, replaces it with the pokemon
+        elif placeholder:
+            session["team"][placeholder] = poke_data
             flash(f"added {poke_data["name"]} to team")
             return render_template("pokemon.html", pokemon=pokemon)
         
-        #caps team at six members
+        #if not, if the team is under 6 members, adds the pokemon
+        elif len(session["team"]) >= 5:
+            session["team"].append(poke_data)
+            flash(f"added {poke_data["name"]} to team")
+
+        #otherwise, refuses to add or remove the pokemon
         else:
             flash("your team already has 6 members!")
             return render_template("pokemon.html", pokemon=pokemon)
@@ -99,9 +101,9 @@ def Teams():
     #creates team if it doesnt exist
     if "team" not in session:
         session["team"] = []
-    
+
+    ###for removing pokemon from team###
     if request.form.get("party_button") == "Remove":
-        ###for removing pokemon from team###
         pokemon = request.form.get('pokemon_name')
         if pokemon:
             #checks if pokemon is already in team
@@ -113,7 +115,7 @@ def Teams():
             session.modified = True
             return render_template("Teams.html", team=session["team"])
 
-        ###for saving team in database###
+    ###for saving team in database###
     elif request.form.get("Save_team_button") == "Save_team":
         connection = get_db()
         result, row = Utils.CheckGetUserTeam(session.get("User_id"))#row is only used when getting the team FROM the database
@@ -169,7 +171,7 @@ def Teams():
 
 
     ###for getting users team from database###
-    if request.args.get("Load_team_button") == "Load_team":
+    elif request.args.get("Load_team_button") == "Load_team":
         connection = get_db()
         result, row = Utils.CheckGetUserTeam(session.get("User_id"))
 
@@ -195,15 +197,6 @@ def Teams():
         return render_template("Teams.html", team=session["team"])
     else:
         return render_template("Teams.html", team=session["team"])
-
-
-
-
-
-
-
-
-
 
 
 
@@ -243,7 +236,7 @@ def Sign_up():
 		return render_template('Sign_up.html')
 	else:
 		return render_template('Sign_up.html')
-print
+
 
 @app.route('/Log_in', methods=["GET", "POST"])
 def Log_in():
@@ -271,6 +264,7 @@ def Log_in():
 			return render_template('Log_in.html')
 	else:
 		return render_template('Log_in.html')
+
 
 @app.route('/Log_out')
 def Log_out():
